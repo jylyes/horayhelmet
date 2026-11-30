@@ -1,0 +1,106 @@
+.replica-test-notice{background:#222;color:#fff;padding:7px;text-align:center;font-size:13px}.elementor-invisible{visibility:visible!important}.elementor-nav-menu--dropdown.replica-open{display:block!important;max-height:80vh!important;overflow:auto!important;transform:none!important}.elementor-nav-menu li.menu-item-has-children:hover>ul,.elementor-nav-menu li.menu-item-has-children:focus-within>ul{display:block!important;visibility:visible!important}.replica-form-result:empty,.replica-local-contact:empty{display:none}.replica-form-result,.replica-local-contact{padding:.75rem;background:#f0f5e8;color:#222}.replica-contact-toggle{position:fixed;z-index:999;right:16px;bottom:64px}.replica-contact-dialog,#replica-image{border:1px solid #aaa;padding:1rem;width:min(90vw,650px);max-height:85vh;overflow:auto}#replica-image img{max-height:65vh;object-fit:contain}.replica-contact-dialog::backdrop,#replica-image::backdrop{background:#0009}.woocommerce-Tabs-panel[hidden]{display:none!important}
+
+.elementor-location-header,.elementor-location-header>.e-con{background:white!important;background-image:none!important}.elementor-location-header a{color:#232323}.replica-product-quote{margin:12px 0 20px}.replica-product-quote a{display:inline-block;background:#17638a;color:white;padding:10px 16px;border-radius:4px}
+
+.elementor-menu-toggle i,.elementor-menu-toggle svg{display:none!important}.elementor-menu-toggle::before{content:"☰";font:24px/1 Arial,sans-serif}.elementor-menu-toggle[aria-expanded=true]::before{content:"×"}
+
+/* Keep the clean header readable across reference templates. */
+.elementor-location-header{position:relative;z-index:20;border-bottom:1px solid #cee4f0}
+.elementor-location-header .elementor-top-section{background:#fff!important;background-image:none!important}
+.elementor-location-header .elementor-heading-title{color:#1e242a!important;font-weight:750;line-height:1.15}
+.elementor-location-header .sub-arrow i,.elementor-location-header .ast-header-navigation-arrow{display:none!important}
+.elementor-location-header .sub-arrow{display:inline-flex!important;margin-inline-start:7px;padding:0!important}
+.elementor-location-header .sub-arrow::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
+.elementor-location-header .sub-menu{background:#fff;box-shadow:0 8px 25px #20242a20}
+.elementor-location-header a:focus-visible,.elementor-location-header [role=button]:focus-visible{outline:2px solid #114b6a;outline-offset:2px}
+@media(min-width:768px){
+ .elementor-location-header .elementor-element-fe6c4c0>.elementor-container{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.5vw,38px);width:min(100% - 40px,1200px);min-height:82px;margin-inline:auto}
+ .elementor-location-header .elementor-element-fe6c4c0>.elementor-container>.elementor-column{width:auto!important;min-width:0}
+ .elementor-location-header .elementor-element-fe6c4c0 .elementor-nav-menu--main>ul{display:flex;justify-content:flex-end;flex-wrap:nowrap}
+ .elementor-location-header .elementor-element-fe6c4c0 .elementor-nav-menu--main>ul>li>a{font-size:clamp(11px,1.12vw,15px);padding:14px clamp(6px,1vw,15px);white-space:nowrap;color:#252a30}
+ .elementor-location-header .elementor-element-fe6c4c0 .elementor-nav-menu--main>ul>li>a.elementor-item-active{color:#114b6a;background:#e1f3fc}
+ .elementor-location-header .elementor-element-fe6c4c0 .elementor-nav-menu--main>ul>li>a::before{display:none}
+}
+@media(max-width:767px){
+ .elementor-location-header .elementor-menu-toggle{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:#252a30}
+ .elementor-location-header nav.replica-open{background:#fff;border:1px solid #cee4f0}
+}
+/* Home hero: separate the live copy from the brighter helmet photograph. */
+.elementor-25 .elementor-element-d853ce5{position:relative;background:#f1f9fe!important;background-image:none!important}
+.elementor-25 .elementor-element-d853ce5>.elementor-background-overlay{display:none}
+.elementor-25 .elementor-element-d853ce5::before{content:"";position:absolute;inset:0 0 0 51%;background:url('/horayhelmet/images/5803149.jpg') 55% 49%/cover no-repeat;filter:brightness(1.09)}
+.elementor-25 .elementor-element-d853ce5>.elementor-container{position:relative;min-height:clamp(460px,43vw,590px);width:min(100% - 64px,1200px);margin-inline:auto}
+.elementor-25 .elementor-element-d853ce5 .elementor-element-630856c>.elementor-widget-wrap{padding:34px clamp(20px,4vw,68px) 34px 0}
+.elementor-25 .elementor-element-d853ce5 h1{font-size:clamp(34px,4.2vw,62px)!important;line-height:1.08!important;font-weight:750;color:#20252a!important;text-wrap:balance}
+.elementor-25 .elementor-element-d853ce5 .elementor-widget-text-editor,.elementor-25 .elementor-element-2c633fc .elementor-widget-text-editor{color:#343a40!important}
+.elementor-25 .elementor-element-d853ce5 .elementor-button,.elementor-25 .elementor-element-2c633fc .elementor-button{background:#17638a!important;color:#fff!important}
+@media(max-width:1024px){
+ .elementor-25 .elementor-element-d853ce5::before{position:relative;display:block;inset:auto;aspect-ratio:2.1;background-position:55% 51%}
+ .elementor-25 .elementor-element-d853ce5>.elementor-container{min-height:0;width:min(100% - 40px,680px)}
+ .elementor-25 .elementor-element-d853ce5 .elementor-element-630856c{width:100%}
+ .elementor-25 .elementor-element-d853ce5 .elementor-element-630856c>.elementor-widget-wrap{padding:26px 0 14px}
+ .elementor-25 .elementor-element-d853ce5 .elementor-element-e3d8b65{display:none}
+ .elementor-25 .elementor-element-2c633fc{background:#f1f9fe!important;background-image:none!important}
+ .elementor-25 .elementor-element-2c633fc>.elementor-container{width:min(100% - 24px,700px);margin:auto}
+}
+
+.elementor-location-header .elementor-nav-menu a.elementor-item-active,.elementor-location-header .elementor-nav-menu a[aria-current=page]{color:#114b6a!important;background-color:#e1f3fc!important}
+
+.elementor-25 .elementor-element-d853ce5::before{
+ inset:0;
+ background:linear-gradient(90deg,#f4f9fedf 0%,#f4f9feb0 37%,#f4f9fe00 56%),url('/horayhelmet/images/cycling-road-hero.png') center center/cover no-repeat;
+ filter:none;
+}
+.elementor-25 .elementor-element-d853ce5 .elementor-element-630856c>.elementor-widget-wrap{max-width:530px}
+@media(max-width:1024px){
+ .elementor-25 .elementor-element-d853ce5::before{inset:auto;aspect-ratio:1.85;background:url('/horayhelmet/images/cycling-road-hero.png') right center/auto 100% no-repeat}
+}
+@media(max-width:550px){
+ .elementor-25 .elementor-element-d853ce5::before{aspect-ratio:1.6;background-size:auto 124%;background-position:95% center}
+}
+
+
+/* Cycling background for the homepage company introduction. */
+.elementor-25 [data-id="5a50728"]{
+ background:linear-gradient(90deg,rgba(248,251,254,.98) 0%,rgba(248,251,254,.96) 47%,rgba(248,251,254,.62) 72%,rgba(248,251,254,.28) 100%),url('/horayhelmet/images/cycling-road-hero.png') center center/cover no-repeat!important;
+}
+@media(max-width:767px){
+ .elementor-25 [data-id="5a50728"]{
+  background:linear-gradient(rgba(248,251,254,.96),rgba(248,251,254,.90)),url('/horayhelmet/images/cycling-road-hero.png') center center/cover no-repeat!important;
+ }
+}
+/* Match the landscape image frames in the reference introduction. */
+.elementor-25 [data-id="5a50728"] [data-id="cee0339"] img,
+.elementor-25 [data-id="5a50728"] [data-id="f36c85e"] img{
+ width:100%;height:auto;object-fit:cover;display:block;
+}
+.elementor-25 [data-id="5a50728"] [data-id="cee0339"] img{aspect-ratio:708 / 472}
+.elementor-25 [data-id="5a50728"] [data-id="f36c85e"] img{aspect-ratio:1024 / 576}
+.elementor-25 [data-id="5a50728"] [data-id="0930e5e"]{--gap:12px;--row-gap:12px}
+.elementor-25 [data-id="5a50728"] [data-id="d4cf890"] h2{font-size:clamp(23px,2.45vw,35px);line-height:1.2;overflow-wrap:normal}
+.elementor-25 [data-id="5a50728"] .elementor-widget-text-editor{font-size:clamp(14px,1.12vw,16px);line-height:1.55}
+.elementor-25 [data-id="5a50728"] .elementor-widget-text-editor p{margin:0 0 .85em}
+
+.cycling-showcase,.cycling-design{color:#202928;background:#f4f7f7}
+.cycling-showcase-inner,.cycling-design-inner{width:min(1160px,calc(100% - 48px));margin:auto;padding:clamp(32px,4vw,58px) 0}
+.cycling-showcase h2,.cycling-design h2{margin:0 0 20px;color:#202928;font-size:clamp(26px,3.2vw,40px);line-height:1.15}
+.cycling-showcase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cycling-showcase-grid figure{margin:0;overflow:hidden;border:1px solid #dce3e2;border-radius:14px;background:#fff}
+.cycling-showcase-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cycling-showcase-grid figcaption{padding:12px 15px;color:#22453d;font-weight:650}
+.cycling-design{background:#fff}
+.cycling-design-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,5vw,64px)}
+.cycling-design-inner img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.cycling-design-copy p{margin:0 0 20px;color:#3c4846;font-size:17px;line-height:1.6}
+.cycling-design-copy a{background:#17638a;color:#fff;display:inline-block;padding:9px 15px;border-radius:6px;font-weight:650}
+@media(max-width:760px){.cycling-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cycling-design-inner{grid-template-columns:1fr}}
+
+/* Keep the homepage enquiry form legible over the cycling photograph. */
+.elementor-25 [data-id="2d30a3a"]{
+ background:linear-gradient(90deg,rgba(247,250,249,.98),rgba(247,250,249,.93) 62%,rgba(247,250,249,.82)),url('/horayhelmet/images/cycling-showcase-7932096.jpg') center 38%/cover no-repeat!important;
+}
+.elementor-25 [data-id="2d30a3a"]>.elementor-background-overlay{display:none}
+.elementor-25 [data-id="2d30a3a"] .elementor-heading-title,
+.elementor-25 [data-id="2d30a3a"] .elementor-widget-text-editor{color:#23342f!important}
+.elementor-25 [data-id="2d30a3a"] input::placeholder,
+.elementor-25 [data-id="2d30a3a"] textarea::placeholder{color:#515b56;opacity:1}

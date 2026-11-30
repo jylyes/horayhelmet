@@ -1,0 +1,21 @@
+
+.cycling-categories{box-sizing:border-box;width:min(1200px,calc(100% - 44px));margin:0 auto;padding:clamp(34px,5vw,68px) 0;color:#222723;font-family:system-ui,sans-serif}
+.cycling-categories h2{text-align:center;font-size:clamp(27px,3vw,38px);margin:0 0 27px;color:#222723}
+.cycling-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cycling-card{display:grid;grid-template-columns:40% minmax(0,1fr);background:#fff;border:1px solid #dedbd4;border-radius:17px;overflow:hidden;box-shadow:0 2px 5px #21180412}
+.cycling-card:hover,.cycling-card:focus-within{border-color:#4b745c}
+.cycling-card img{width:100%;height:100%;min-height:100%;object-fit:cover;object-position:center;display:block}
+.cycling-card-copy{padding:24px;min-width:0}
+.cycling-card h3{margin:0 0 8px;color:#242922;font-size:clamp(18px,2vw,24px);line-height:1.2;font-weight:700}
+.cycling-card p,.cycling-card dd{font-size:14px;line-height:1.5}
+.cycling-card p{margin:0 0 13px;color:#353a36}
+.cycling-card dl{margin:0 0 14px}
+.cycling-card dl div{border-top:1px solid #e2ded7;padding:8px 0}
+.cycling-card dl div:last-child{border-bottom:1px solid #e2ded7}
+.cycling-card dt,.cycling-card a{font-weight:700;color:#326147}
+.cycling-card dt{font-size:13px}
+.cycling-card dd{margin:2px 0 0}
+.cycling-card a{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.cycling-grid{grid-template-columns:1fr}.cycling-card{min-height:245px}}
+@media(max-width:480px){.cycling-categories{width:calc(100% - 28px)}.cycling-card{grid-template-columns:35% minmax(0,1fr)}.cycling-card-copy{padding:14px}.cycling-grid{gap:14px}}
+
