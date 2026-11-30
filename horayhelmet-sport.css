@@ -458,3 +458,19 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .horay-inner .site-content:has(.horay-news),
 .horay-news,.horay-news-intro,.horay-blog-checklist,#news-enquiry{background-color:#fff}
 
+
+/* One FAQ layout for the standalone page and the homepage. */
+.horay-clean-page.horay-faq-section{width:min(1160px,calc(100% - 44px));max-width:none;background:#fff}
+.horay-faq-section>:is(h1,h2){margin:0 0 24px;text-align:center;color:#142433;font-size:clamp(27px,3.5vw,41px);line-height:1.2}
+.horay-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.horay-faq-column{display:grid;gap:10px}
+.horay-faq-grid .horay-clean-faq{padding:0;margin:0;border:1px solid #cee4f0;border-radius:10px;background:#fff;overflow:hidden}
+.horay-faq-grid summary{display:grid;grid-template-columns:minmax(0,1fr) 23px;align-items:center;gap:9px;min-height:50px;padding:12px 15px;line-height:1.4;list-style:none;color:#142433}
+.horay-faq-grid summary::-webkit-details-marker{display:none}
+.horay-faq-grid summary::after{content:"+";color:#17638a;font-size:23px;font-weight:500;line-height:1;justify-self:center}
+.horay-faq-grid details[open] summary{background:#f1f9fe}
+.horay-faq-grid details[open] summary::after{content:"−"}
+.horay-faq-grid details>p{margin:0;padding:12px 15px 15px;border-top:1px solid #cee4f0;color:#405568;line-height:1.6}
+.horay-faq-section>p:last-child{margin:20px 0 0}
+@media(max-width:720px){.horay-faq-grid{grid-template-columns:1fr;gap:10px}.horay-clean-page.horay-faq-section{width:calc(100% - 32px)}}
+
