@@ -474,3 +474,15 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .horay-faq-section>p:last-child{margin:20px 0 0}
 @media(max-width:720px){.horay-faq-grid{grid-template-columns:1fr;gap:10px}.horay-clean-page.horay-faq-section{width:calc(100% - 32px)}}
 
+
+/* The standalone FAQ must ignore the legacy full-width entry-section reset. */
+body:has(main .entry-content>.horay-faq-section),
+body:has(main .entry-content>.horay-faq-section) .site-content{background-color:#fff}
+body:has(main .entry-content>.horay-faq-section) .site-content{flex-grow:0;min-height:0}
+main .entry-content>.horay-faq-section{
+ box-sizing:border-box;width:min(1160px,calc(100% - 48px));
+ margin-inline:auto!important;padding:clamp(32px,5vw,62px) 0!important;
+}
+main .entry-content>.horay-faq-section>p:last-child{text-align:center}
+@media(max-width:720px){main .entry-content>.horay-faq-section{width:calc(100% - 32px)}}
+
