@@ -425,3 +425,11 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .horay-news-card>div{display:flex;flex:1;flex-direction:column}
 .horay-news-card>div>a{align-self:flex-start;margin-top:auto}
 
+
+.horay-blog-article article{max-width:820px;margin:auto}
+.horay-blog-article h1{font-size:clamp(32px,5vw,55px);line-height:1.1;color:#142433;margin:12px 0}
+.horay-blog-article h2{color:#142433;font-size:clamp(22px,3vw,30px);line-height:1.2;margin:25px 0 10px}
+.horay-blog-article .horay-blog-lead{font-size:18px;line-height:1.55}
+.horay-blog-image{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;margin:20px 0}
+.horay-blog-actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:27px}
+
