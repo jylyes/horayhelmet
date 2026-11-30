@@ -419,3 +419,9 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .horay-clean-faq{border:1px solid #cee4f0;border-radius:9px;padding:13px 16px;margin-bottom:8px}
 .horay-clean-faq summary{cursor:pointer;font-weight:700}
 .horay-clean-faq p{margin:8px 0 0}
+
+/* Keep the guide links aligned within each row of cards. */
+.horay-news-card{display:flex;flex-direction:column}
+.horay-news-card>div{display:flex;flex:1;flex-direction:column}
+.horay-news-card>div>a{align-self:flex-start;margin-top:auto}
+
