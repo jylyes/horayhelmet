@@ -452,3 +452,9 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .horay-blog-siblings{border-top:1px solid #cee4f0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:13px;padding-top:15px;margin-top:26px}
 @media(max-width:720px){.horay-blog-article .horay-blog-layout{grid-template-columns:1fr}.horay-blog-sidebar{order:2}.horay-blog-article article{order:1}}
 
+
+/* White canvas for News listing and article pages. */
+.horay-inner body:has(.horay-news),
+.horay-inner .site-content:has(.horay-news),
+.horay-news,.horay-news-intro,.horay-blog-checklist,#news-enquiry{background-color:#fff}
+
