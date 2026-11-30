@@ -486,3 +486,23 @@ main .entry-content>.horay-faq-section{
 main .entry-content>.horay-faq-section>p:last-child{text-align:center}
 @media(max-width:720px){main .entry-content>.horay-faq-section{width:calc(100% - 32px)}}
 
+
+.horay-faq-pagehead{
+ padding:clamp(26px,5vw,54px) clamp(20px,5vw,56px);
+ margin-bottom:28px;text-align:center;border:1px solid #cee4f0;border-radius:18px;
+ background:linear-gradient(120deg,#f6fbff,#e5f4fc 78%,#eff9fe)
+}
+.horay-faq-pagehead h1{margin:0 0 12px;color:#142433;font-size:clamp(28px,4vw,48px);line-height:1.12}
+.horay-faq-pagehead p{max-width:560px;margin:0 auto 18px;color:#405568;line-height:1.55}
+.horay-faq-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.horay-faq-jump a{display:inline-block;padding:6px 12px;border:1px solid #b8d7e8;border-radius:20px;background:#fff;color:#125674;font-size:14px}
+.horay-faq-rich .horay-faq-grid{gap:20px}
+.horay-faq-rich .horay-faq-column{padding:14px;border:1px solid #cee4f0;border-radius:14px;background:#f5faff;scroll-margin-top:16px}
+.horay-faq-group-head{padding:2px 3px 6px}
+.horay-faq-group-head h2,.horay-faq-help h2{font-size:clamp(19px,2.4vw,24px);margin:0 0 6px;color:#142433;line-height:1.2}
+.horay-faq-group-head p,.horay-faq-help p{margin:0;color:#405568;line-height:1.5}
+.horay-faq-rich summary:hover{background:#eef8fe}
+.horay-faq-help{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding:clamp(16px,3vw,27px);border:1px solid #cee4f0;border-left:4px solid #7cc7e8;border-radius:12px;background:#fff}
+.horay-faq-help>a{flex-shrink:0}
+@media(max-width:720px){.horay-faq-help{align-items:flex-start;flex-direction:column}}
+
