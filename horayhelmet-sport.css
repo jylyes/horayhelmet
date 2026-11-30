@@ -433,3 +433,7 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .horay-blog-image{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;margin:20px 0}
 .horay-blog-actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:27px}
 
+
+#news-enquiry>h2{line-height:1.2;margin:0 0 12px}
+#news-enquiry>p{line-height:1.55;margin:0 0 22px}
+
