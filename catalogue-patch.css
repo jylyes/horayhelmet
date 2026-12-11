@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-.horay-model .horay-model-photo img,.cycling-card>img[src^="/media/"]{object-fit:contain;background:#fff}
+.horay-model .horay-model-photo img,.cycling-card>img[src^="/horayhelmet/media/"]{object-fit:contain;background:#fff}
 .catalogue-filters button{cursor:pointer;font:inherit;background:#fff;border:1px solid #bfdae9;padding:.55em .8em;border-radius:6px;color:#125775}
 
 .catalogue-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -64,7 +64,7 @@
   margin-top: auto;
 }
 
-.horay-about-grid article img[src^="/media/"] {
+.horay-about-grid article img[src^="/horayhelmet/media/"] {
   object-fit: contain;
 }
 
@@ -450,7 +450,7 @@ body :is(a[href], button:not(:disabled), input[type="submit"]:not(:disabled), .c
   }
 }
 
-img[src="/media/cycling-showcase-5807900-horay.webp"] {
+img[src="/horayhelmet/media/cycling-showcase-5807900-horay.webp"] {
   object-position: center top;
 }
 
