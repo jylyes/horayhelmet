@@ -1,0 +1,466 @@
+[hidden]{display:none!important}
+.horay-model .horay-model-photo img,.cycling-card>img[src^="/media/"]{object-fit:contain;background:#fff}
+.catalogue-filters button{cursor:pointer;font:inherit;background:#fff;border:1px solid #bfdae9;padding:.55em .8em;border-radius:6px;color:#125775}
+
+.catalogue-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.horay-model-detail,.horay-model-detail>div{min-width:0}
+.catalogue-gallery .catalogue-main-photo{width:100%;aspect-ratio:1;height:auto;object-fit:contain}
+.catalogue-swatches{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.catalogue-swatches button{width:60px;border-radius:6px;background:white;border:1px solid #c5dce9;padding:2px;cursor:pointer}
+.catalogue-swatches button[aria-pressed=true]{border:2px solid #155e82}
+.catalogue-swatches button img{width:100%;aspect-ratio:1;height:auto;object-fit:contain}
+.catalogue-spec-scroll{max-width:100%;overflow:auto;margin:8px 0 22px;border:1px solid #cee2ee;border-radius:7px}
+.catalogue-spec-scroll table{width:100%;text-align:left;border-collapse:collapse}
+.catalogue-spec-scroll th,.catalogue-spec-scroll td{padding:.55em .7em;border-bottom:1px solid #cee2ee}
+.catalogue-spec-scroll th{background:#eef7fc}
+.catalogue-features{margin:0 0 18px;border:1px solid #cee2ee;border-radius:7px;overflow:hidden}
+.catalogue-features div{display:grid;grid-template-columns:minmax(105px,35%) minmax(0,1fr);gap:10px;padding:7px 10px}
+.catalogue-features div:nth-child(odd){background:#f2f8fc}
+.catalogue-features dt{font-weight:700}
+.catalogue-features dd{margin:0}
+.catalogue-order{border-top:1px solid #cee2ee;margin-top:18px;padding-top:14px}
+
+/* Keep card content and links aligned when labels wrap. */
+.horay-model,
+.horay-about-grid article,
+.horay-contact-options-grid article,
+.cycling-showcase-grid figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.horay-model > div,
+.horay-about-grid article > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.horay-model > .horay-model-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.horay-model > div > h3 {
+  line-height: 1.25;
+  margin-block: 0 .35em;
+}
+
+.horay-model > div > .catalogue-actions {
+  margin-block: auto 0;
+  padding-top: 12px;
+}
+
+.horay-model .catalogue-actions > a {
+  text-align: center;
+}
+
+.horay-about-grid article > div > a,
+.horay-contact-options-grid article > a,
+.cycling-card-copy > a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.horay-about-grid article img[src^="/media/"] {
+  object-fit: contain;
+}
+
+.cycling-card-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.cycling-showcase-grid figcaption {
+  flex: 1;
+}
+
+@media (min-width: 681px) {
+  .horay-model-grid,
+  .horay-about-grid,
+  .horay-news-grid,
+  .horay-oem-process ol {
+    grid-auto-rows: 1fr;
+  }
+
+  .horay-model > div > h3 {
+    min-height: 2lh;
+  }
+}
+
+.horay-model-detail:has(.catalogue-model-summary) {
+  align-items: start;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 54px);
+}
+
+.catalogue-gallery .catalogue-main-photo {
+  aspect-ratio: 4 / 3;
+  max-height: 340px;
+}
+
+.catalogue-model-summary h1 {
+  text-align: left;
+  margin-block: 0 .45em;
+}
+
+.catalogue-model-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+  margin-block: 24px 32px;
+}
+
+.catalogue-model-panel {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #cee2ee;
+  border-radius: 14px;
+}
+
+.catalogue-model-panel h2 {
+  text-align: left;
+  font-size: clamp(20px, 2.3vw, 26px);
+  margin: 0 0 12px;
+}
+
+.catalogue-model-panel .catalogue-spec-scroll,
+.catalogue-model-panel .catalogue-order > p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 680px) {
+  .horay-model-detail:has(.catalogue-model-summary),
+  .catalogue-model-information {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.catalogue-related .horay-model-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  grid-auto-rows: auto;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.catalogue-related .horay-model {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+}
+
+.catalogue-related .horay-model > div {
+  align-self: stretch;
+  padding: 10px 12px 10px 4px;
+}
+
+.catalogue-related .horay-model > .horay-model-photo {
+  background: #fff;
+  margin-inline: 6px;
+}
+
+.catalogue-related .horay-model .horay-model-photo img {
+  aspect-ratio: 1;
+}
+
+.catalogue-related .horay-model :is(.horay-model-id, h3, p) {
+  margin-block: 0 4px;
+}
+
+.catalogue-related .horay-model > div > h3 {
+  min-height: 0;
+  font-size: 16px;
+}
+
+.catalogue-related .horay-model p {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.catalogue-related .catalogue-actions {
+  gap: 5px;
+}
+
+.catalogue-related .catalogue-actions > a {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+.catalogue-related .horay-model > div > .catalogue-actions {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.catalogue-summary-specs .catalogue-spec-scroll th,
+.catalogue-summary-specs .catalogue-spec-scroll td {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+/* Keep empty columns when a category or filter has only a few models. */
+.horay-model-grid:not(.catalogue-related .horay-model-grid) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+
+.horay-model-grid:not(.catalogue-related .horay-model-grid) > .horay-model {
+  box-sizing: border-box;
+  justify-self: start;
+  width: 100%;
+  max-width: 320px;
+}
+
+.catalogue-model-visual > .catalogue-model-panel {
+  margin-top: 18px;
+}
+
+.catalogue-model-panel .catalogue-features {
+  margin-bottom: 0;
+}
+
+.catalogue-model-information {
+  display: block;
+}
+
+.catalogue-model-information .catalogue-model-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 24px;
+}
+
+.catalogue-model-information .catalogue-model-panel > p {
+  grid-column: 1;
+  margin-bottom: 0;
+}
+
+.catalogue-model-information .catalogue-order {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding: 0 0 0 24px;
+  border-top: 0;
+  border-left: 1px solid #cee2ee;
+}
+
+@media (max-width: 680px) {
+  .catalogue-model-information .catalogue-model-panel {
+    display: block;
+  }
+
+  .catalogue-model-information .catalogue-order {
+    margin-top: 14px;
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid #cee2ee;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--catalogue-header-height, 68px) + 12px);
+}
+
+.elementor-location-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(20 36 51 / 8%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalogue-reveal-pending:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .catalogue-reveal-enter:not(:focus-within) {
+    animation: catalogue-scroll-enter 400ms ease-out var(--catalogue-reveal-delay, 0ms) backwards;
+  }
+
+  @keyframes catalogue-scroll-enter {
+    from { opacity: 0; translate: 0 24px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.elementor-element-d853ce5, .elementor-element-2c633fc) .elementor-widget > .elementor-widget-container {
+    animation: catalogue-hero-enter .85s cubic-bezier(.2,.65,.35,1) both;
+  }
+
+  :is(.elementor-element-d853ce5, .elementor-element-2c633fc) .elementor-widget-text-editor > .elementor-widget-container {
+    animation-delay: .16s;
+  }
+
+  :is(.elementor-element-d853ce5, .elementor-element-2c633fc) .elementor-widget-button > .elementor-widget-container {
+    animation-delay: .3s;
+  }
+
+  @keyframes catalogue-hero-enter {
+    from { opacity: 0; translate: 0 22px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+/* Only interactive controls and category cards with a full-card link use a hand cursor. */
+body :is(a[href], button:not(:disabled), input[type="submit"]:not(:disabled), .cycling-card:has(.cycling-card-copy > a[href])) {
+  cursor: pointer;
+}
+
+/* Shared hover treatment for controls and cards. */
+@media (hover: hover) and (pointer: fine) {
+  body :is(
+    button:not(:disabled), input[type="submit"]:not(:disabled),
+    a.elementor-button, a.button, a.horay-quote, .catalogue-actions > a,
+    .cycling-design-copy a, .replica-product-quote a, .horay-back-to-top,
+    .horay-contact-rail a, .horay-footer-social a,
+    .horay-model, .cycling-card, .cycling-showcase-grid figure,
+    .horay-about-grid article, .horay-news-card, .horay-contact-options-grid article,
+    .horay-oem-process li
+  ) {
+    box-shadow: inset 0 0 0 100vmax transparent, 0 2px 9px transparent;
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  body :is(
+    button:not(:disabled), input[type="submit"]:not(:disabled),
+    a.elementor-button, a.button, a.horay-quote, .catalogue-actions > a,
+    .cycling-design-copy a, .replica-product-quote a, .horay-back-to-top,
+    .horay-contact-rail a, .horay-footer-social a,
+    .horay-model, .cycling-card, .cycling-showcase-grid figure,
+    .horay-about-grid article, .horay-news-card, .horay-contact-options-grid article,
+    .horay-oem-process li
+  ):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 8%), 0 5px 14px rgb(20 36 51 / 20%);
+  }
+
+  body :is(.horay-model, .cycling-card, .cycling-showcase-grid figure):hover img {
+    transform: none;
+  }
+
+  body :is(.elementor-button, .replica-contact-toggle, .cycling-design-copy a, .replica-product-quote a, button.button, .woocommerce a.button, input[type="submit"]):hover {
+    background-color: #17638a !important;
+  }
+
+  body .horay-contact-rail :is(button, a):hover {
+    filter: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  body :is(
+    button, input[type="submit"], a.elementor-button, a.button, a.horay-quote,
+    .catalogue-actions > a, .cycling-design-copy a, .replica-product-quote a,
+    .horay-back-to-top, .horay-contact-rail a, .horay-footer-social a,
+    .horay-model, .cycling-card, .cycling-showcase-grid figure,
+    .horay-about-grid article, .horay-news-card, .horay-contact-options-grid article,
+    .horay-oem-process li
+  ) {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+.catalogue-model-summary > .catalogue-actions > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #17638a;
+  border-radius: 6px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.catalogue-model-summary > .catalogue-actions > a:not(.horay-quote) {
+  background-color: #fff;
+  color: #125674;
+}
+
+.horay-model .catalogue-actions {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  align-items: stretch;
+  gap: 8px;
+}
+
+.horay-model .catalogue-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.catalogue-related .horay-model .catalogue-actions {
+  gap: 5px;
+}
+
+.catalogue-related .horay-model .catalogue-actions > a {
+  padding-inline: 7px;
+  font-size: 13px;
+}
+
+.catalogue-filters button[aria-pressed=true],
+.horay-catalog-nav > a[aria-current="page"] {
+  background-color: #e1f3fc;
+  border-color: #cee4f0;
+  color: #114b6a;
+  font-weight: 650;
+}
+
+.cycling-card {
+  position: relative;
+}
+
+.cycling-card .cycling-card-copy,
+.cycling-card .cycling-card-copy > a {
+  position: static;
+}
+
+.cycling-card .cycling-card-copy > a::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  content: "";
+}
+
+.cycling-card:focus-within {
+  outline: 2px solid #17638a;
+  outline-offset: 3px;
+}
+
+.elementor-25 .elementor-element-d853ce5::before {
+  background-image: linear-gradient(90deg,#f4f9fedf 0%,#f4f9feb0 37%,#f4f9fe00 56%), url('/horayhelmet/media/hr-012-home-hero.png');
+}
+
+@media (max-width: 1024px) {
+  .elementor-25 .elementor-element-d853ce5::before {
+    background-image: url('/horayhelmet/media/hr-012-home-hero.png');
+  }
+}
+
+img[src="/media/cycling-showcase-5807900-horay.webp"] {
+  object-position: center top;
+}
+
+.catalogue-comparison {
+  display: flow-root;
+  margin-block-start: clamp(32px, 5vw, 56px);
+  min-width: 0;
+}
+
+.catalogue-comparison > h2 {
+  margin: 0 0 18px;
+  line-height: 1.25;
+}

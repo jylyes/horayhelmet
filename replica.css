@@ -48,12 +48,12 @@
 
 .elementor-25 .elementor-element-d853ce5::before{
  inset:0;
- background:linear-gradient(90deg,#f4f9fedf 0%,#f4f9feb0 37%,#f4f9fe00 56%),url('/horayhelmet/images/cycling-road-hero.png') center center/cover no-repeat;
+ background:linear-gradient(90deg,#f4f9fedf 0%,#f4f9feb0 37%,#f4f9fe00 56%),url('/horayhelmet/media/hr-012-home-hero.png') center center/cover no-repeat;
  filter:none;
 }
 .elementor-25 .elementor-element-d853ce5 .elementor-element-630856c>.elementor-widget-wrap{max-width:530px}
 @media(max-width:1024px){
- .elementor-25 .elementor-element-d853ce5::before{inset:auto;aspect-ratio:1.85;background:url('/horayhelmet/images/cycling-road-hero.png') right center/auto 100% no-repeat}
+ .elementor-25 .elementor-element-d853ce5::before{inset:auto;aspect-ratio:1.85;background:url('/horayhelmet/media/hr-012-home-hero.png') right center/auto 100% no-repeat}
 }
 @media(max-width:550px){
  .elementor-25 .elementor-element-d853ce5::before{aspect-ratio:1.6;background-size:auto 124%;background-position:95% center}
@@ -62,11 +62,11 @@
 
 /* Cycling background for the homepage company introduction. */
 .elementor-25 [data-id="5a50728"]{
- background:linear-gradient(90deg,rgba(248,251,254,.98) 0%,rgba(248,251,254,.96) 47%,rgba(248,251,254,.62) 72%,rgba(248,251,254,.28) 100%),url('/horayhelmet/images/cycling-road-hero.png') center center/cover no-repeat!important;
+ background:linear-gradient(90deg,rgba(248,251,254,.98) 0%,rgba(248,251,254,.96) 47%,rgba(248,251,254,.62) 72%,rgba(248,251,254,.28) 100%),url('/horayhelmet/media/hr-012-home-hero.png') center center/cover no-repeat!important;
 }
 @media(max-width:767px){
  .elementor-25 [data-id="5a50728"]{
-  background:linear-gradient(rgba(248,251,254,.96),rgba(248,251,254,.90)),url('/horayhelmet/images/cycling-road-hero.png') center center/cover no-repeat!important;
+  background:linear-gradient(rgba(248,251,254,.96),rgba(248,251,254,.90)),url('/horayhelmet/media/hr-012-home-hero.png') center center/cover no-repeat!important;
  }
 }
 /* Match the landscape image frames in the reference introduction. */
@@ -97,7 +97,7 @@
 
 /* Keep the homepage enquiry form legible over the cycling photograph. */
 .elementor-25 [data-id="2d30a3a"]{
- background:linear-gradient(90deg,rgba(247,250,249,.98),rgba(247,250,249,.93) 62%,rgba(247,250,249,.82)),url('/horayhelmet/images/cycling-showcase-7932096.jpg') center 38%/cover no-repeat!important;
+ background:linear-gradient(90deg,rgba(247,250,249,.98),rgba(247,250,249,.93) 62%,rgba(247,250,249,.82)),url('/horayhelmet/media/cycling-showcase-7932096-horay.webp') center 38%/cover no-repeat!important;
 }
 .elementor-25 [data-id="2d30a3a"]>.elementor-background-overlay{display:none}
 .elementor-25 [data-id="2d30a3a"] .elementor-heading-title,

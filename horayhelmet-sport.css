@@ -335,7 +335,7 @@ body:has(.horay-back-to-top) .ast-scroll-top-icon,body:has(.horay-back-to-top) #
 /* Compact homepage enquiry with a distinct, visible photo area. */
 .elementor-25 [data-id="2d30a3a"]{
  padding:26px 0!important;margin-block:0!important;
- background:linear-gradient(90deg,#f1f9fe 0%,#f1f9fef2 42%,#e2f2fbbb 60%,#d9edf229 84%),url('/horayhelmet/images/cycling-showcase-7932096.jpg') center 38%/cover no-repeat!important;
+ background:linear-gradient(90deg,#f1f9fe 0%,#f1f9fef2 42%,#e2f2fbbb 60%,#d9edf229 84%),url('/horayhelmet/media/cycling-showcase-7932096-horay.webp') center 38%/cover no-repeat!important;
 }
 .elementor-25 [data-id="2d30a3a"]>.elementor-container{width:min(100% - 44px,1140px);margin:auto}
 .elementor-25 [data-id="2d30a3a"] .elementor-widget{margin-bottom:8px!important}
@@ -349,7 +349,7 @@ body:has(.horay-back-to-top) .ast-scroll-top-icon,body:has(.horay-back-to-top) #
 .elementor-25 [data-id="2d30a3a"] .elementor-button{font-size:16px;padding:8px 16px}
 @media(min-width:900px){.elementor-25 [data-id="2d30a3a"] .elementor-widget-wrap{max-width:74%}}
 @media(max-width:899px){
- .elementor-25 [data-id="2d30a3a"]{border-top:64px solid transparent;background:linear-gradient(180deg,#f1f9fe00 0,#f1f9feec 108px,#f1f9fe 210px),url('/horayhelmet/images/cycling-showcase-7932096.jpg') center 34%/cover no-repeat!important;background-origin:border-box!important}
+ .elementor-25 [data-id="2d30a3a"]{border-top:64px solid transparent;background:linear-gradient(180deg,#f1f9fe00 0,#f1f9feec 108px,#f1f9fe 210px),url('/horayhelmet/media/cycling-showcase-7932096-horay.webp') center 34%/cover no-repeat!important;background-origin:border-box!important}
 }
 
 .elementor-25 [data-id="2d30a3a"] .elementor-widget-wrap{padding-block:6px!important}
