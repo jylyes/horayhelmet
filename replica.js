@@ -1,16 +1,7 @@
 
 const params=new URLSearchParams(location.search);
-const model=params.get('model')||'';
-const contact=document.querySelector('.replica-local-contact');
-if(contact&&params.get('channel'))contact.textContent='Local test destination for '+params.get('channel')+'.';
-const cartKey='ridgeborne-sample-cart';
-const getCart=()=>JSON.parse(localStorage.getItem(cartKey)||'[]');
-const setCart=items=>localStorage.setItem(cartKey,JSON.stringify(items));
-function addSample(id,quantity=1){
- const items=getCart(),item=items.find(item=>item.id===id);
- if(item)item.quantity+=quantity;else items.push({id,quantity});
- setCart(items);
-}
+const previewOnly=document.documentElement.dataset.preview==='static';
+const model=document.documentElement.dataset.modelId||'';
 function bind(form){
  if(form.dataset.replicaForm==='enquiries'){
   form.method='post';
@@ -32,15 +23,29 @@ function bind(form){
   const state=form.querySelector('[role=status]');
   const sku=form.dataset.model;
   if(type==='search'){location.href='/horayhelmet/products/?s='+encodeURIComponent(val('s','search','q'));return;}
-  if(type==='cart'){if(sku){addSample(sku,Math.max(1,Number(val('quantity'))||1));location.href='/horayhelmet/cart/';}return;}
-  if(type==='account'||type==='checkout'){state.textContent='Local preview. No account, order or payment was created.';return;}
   const email=val('form_fields[email]','contact-form-email','email');
-  const body=type==='subscriptions'?{email}:{email,model:model||sku,name:val('form_fields[name]','contact-form-name','name'),phone:val('form_fields[field_1dca85b]','contact-form-phone','phone'),quantity:val('form_fields[field_d17e518]')||'Sample only',business:val('form_fields[field_95c7430]','form_fields[field_bceaff7]')||'Other',message:val('form_fields[message]','contact-form-message')||'Test enquiry'};
+  const body=type==='subscriptions'?{email}:{email,model:model||sku||"",name:val('form_fields[name]','contact-form-name','name'),phone:val('form_fields[field_1dca85b]','contact-form-phone','phone'),quantity:val('quantity'),business:val('business'),message:val('form_fields[message]','contact-form-message')};
   const button=form.querySelector('[type=submit],button:not([type])');
   if(button)button.disabled=true;
   try{
-   if(type==='enquiries'&&fields.getAll('attachments').filter(file=>file.name).some(file=>file.size>5*1024*1024))throw Error('Each attachment must be 5 MB or smaller.');
-   state.textContent='Public preview only. No message or file was sent.';
+   const attachments=fields.getAll('attachments').filter(file=>file.name);
+   if(attachments.length>3||attachments.some(file=>file.size>5*1024*1024))throw Error('Attach up to 3 files, 5 MB each.');
+   const allowed=form.querySelector('[name=attachments]')?.accept.split(',')||[];
+   if(attachments.some(f=>!f.size||!allowed.includes(f.name.slice(f.name.lastIndexOf('.')).toLowerCase())))throw Error('Unsupported attachment type or empty file.');
+   if(previewOnly){state.textContent='Preview only. No message or file was sent.';return;}
+   let request={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+   if(type==='enquiries'){
+    const payload=new FormData();
+    for(const [key,value] of Object.entries(body))payload.append(key,value);
+    for(const file of attachments)payload.append('attachments',file);
+    request={method:'POST',body:payload};
+   }
+   const response=await fetch('/api/'+type,request);
+   const result=await response.json();
+   if(!response.ok)throw Error(result.error||'Submission failed.');
+   state.textContent='Received in the local test inbox.';
+   form.reset();
+   if(type==='enquiries')location.href='/horayhelmet/thank-you/';
   }catch(error){state.textContent=error.message;}
   finally{if(button)button.disabled=false;}
  });
@@ -65,10 +70,6 @@ document.addEventListener('click',event=>{
   dialog.querySelector('img').src=el.href;dialog.showModal();
  }
  if(el.matches('#replica-image button'))document.querySelector('#replica-image').close();
- if(el.matches('.wc-tabs a')){
-  const pane=document.getElementById(el.hash.slice(1));
-  if(pane){event.preventDefault();for(const section of pane.parentElement.querySelectorAll('.woocommerce-Tabs-panel'))section.hidden=section!==pane;}
- }
 });
 
 const floating=document.querySelector('form[data-replica-form=enquiries]:has([name=contact-form-email])');
@@ -94,6 +95,7 @@ contactRail.querySelector('.horay-rail-enquiry').addEventListener('click',()=>{
   clone.dataset.replicaForm='enquiries';
   clone.innerHTML='<label>Name or company<input name="contact-form-name" required></label><label>Phone or WhatsApp<input name="contact-form-phone" type="tel" required></label><label>Email<input name="contact-form-email" type="email" required></label><label>Message<textarea name="contact-form-message" required></textarea></label><button type="submit">Send enquiry</button><p class="replica-form-result" role="status"></p>';
  }
+ if(previewOnly&&!clone.querySelector('.public-preview-note'))clone.prepend('Preview only. No message or file will be sent.');
  bind(clone);
  clone.hidden=false;
  const close=document.createElement('button');
@@ -104,30 +106,12 @@ contactRail.querySelector('.horay-rail-enquiry').addEventListener('click',()=>{
 });
 document.body.append(contactRail);
 
-const main=document.querySelector('main,.site-main,.entry-content');
-if(main&&location.pathname==='/horayhelmet/cart/'){
- const sku=params.get('sample');
- if(sku&&/^RB-\d+$/.test(sku)){addSample(sku);history.replaceState(null,'','/horayhelmet/cart/');}
- const panel=document.createElement('section');main.prepend(panel);
- function render(){
-  panel.replaceChildren();
-  for(const item of getCart()){
-   const row=document.createElement('p'),button=document.createElement('button');
-   button.textContent='Remove';button.onclick=()=>{setCart(getCart().filter(x=>x.id!==item.id));render();};
-   row.append(item.id+' × '+item.quantity+' ',button);panel.append(row);
-  }
-  if(panel.children.length){const a=document.createElement('a');a.href='/checkout/';a.textContent='Test checkout';panel.append(a);}
-  else panel.textContent='Your test cart is empty.';
- }
- render();
-}
-
 if(location.pathname==='/horayhelmet/products/'&&params.has('s')){
  const query=params.get('s').trim().toLowerCase();
  const cards=[...document.querySelectorAll('#product-categories .cycling-card')];
  const matches=cards.filter(card=>card.textContent.toLowerCase().includes(query));
  if(matches.length)for(const card of cards)card.hidden=!matches.includes(card);
- else if(query){const message=document.createElement('p');message.textContent='No matching category. Browse the four categories below.';document.querySelector('#cycling-category-heading')?.after(message);}
+ else if(query){const message=document.createElement('p');message.textContent='No matching category. Browse the five categories below.';document.querySelector('#cycling-category-heading')?.after(message);}
 }
 
 

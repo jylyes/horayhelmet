@@ -16,7 +16,7 @@ if(photo)for(const button of document.querySelectorAll('.catalogue-swatches butt
   photo.alt=button.querySelector('img').alt;
 });
 const selectedModel=new URLSearchParams(location.search).get('model');
-if(selectedModel&&/^H[RE]-\d{3}$/.test(selectedModel)){
+if(selectedModel&&document.documentElement.dataset.models.split(',').includes(selectedModel)){
   for(const form of document.querySelectorAll('form[data-replica-form=enquiries]')){
     const model=document.createElement('p');
     model.className='catalogue-enquiry-model';

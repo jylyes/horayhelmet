@@ -441,12 +441,12 @@ body :is(a[href], button:not(:disabled), input[type="submit"]:not(:disabled), .c
 }
 
 .elementor-25 .elementor-element-d853ce5::before {
-  background-image: linear-gradient(90deg,#f4f9fedf 0%,#f4f9feb0 37%,#f4f9fe00 56%), url('/horayhelmet/media/hr-012-home-hero.png');
+  background-image: linear-gradient(90deg,#f4f9fedf 0%,#f4f9feb0 37%,#f4f9fe00 56%), url('/horayhelmet/media/alpine-duo.webp');
 }
 
 @media (max-width: 1024px) {
   .elementor-25 .elementor-element-d853ce5::before {
-    background-image: url('/horayhelmet/media/hr-012-home-hero.png');
+    background-image: url('/horayhelmet/media/alpine-duo.webp');
   }
 }
 
