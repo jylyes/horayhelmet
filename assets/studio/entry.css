@@ -1,0 +1,182 @@
+/* Local additions to the catalogue. No rules outside the configurator controls. */
+:is(.hh-home,.hh-oem,.hh-view-tabs,.hh-stage,.hh-model-action) {
+  --hh-ink:#142433; --hh-blue:#17638a; --hh-line:#c8deeb;
+  color:var(--hh-ink); font-family:inherit; box-sizing:border-box;
+}
+:is(.hh-home,.hh-oem,.hh-view-tabs,.hh-stage,.hh-model-action) * {box-sizing:border-box}
+:is(.hh-home,.hh-oem,.hh-view-tabs,.hh-stage,.hh-model-action) svg {display:block;width:21px;height:21px;flex:none}
+:is(.hh-home,.hh-view-tabs,.hh-stage) button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; color:var(--hh-ink);
+  border:0; background:none; padding:0; margin:0; cursor:pointer; font:inherit; line-height:1.3;
+  box-shadow:none; min-width:0; outline-offset:3px; text-transform:none; letter-spacing:normal;
+}
+.hh-home,.hh-oem {scroll-margin-top:max(96px,calc(var(--catalogue-header-height,72px) + 16px))}
+.hh-home {background:#f0f8fd;padding:clamp(36px,4.6vw,72px) 0}
+.hh-wrap {
+  width:min(1160px,calc(100% - 120px)); margin:auto;display:grid;grid-template-columns:1.1fr 1fr;
+  align-items:center;gap:clamp(36px,6vw,96px)
+}
+.hh-copy {min-width:0;text-align:left}
+.hh-copy .hh-kicker {display:flex;align-items:center;gap:9px;color:var(--hh-blue);font-size:13px;line-height:1.3;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.hh-home .hh-copy h2,.hh-oem .hh-copy h2 {
+  margin:0 0 17px; letter-spacing:-.025em;color:var(--hh-ink);font-size:clamp(32px,3.3vw,49px);
+  line-height:1.09;font-weight:650;text-align:left;text-transform:none;text-wrap:balance
+}
+.hh-home .hh-copy p,.hh-oem .hh-copy p {font-size:clamp(16px,1.25vw,18px);line-height:1.6;margin:0;color:#405568}
+.hh-home .hh-copy ul {padding:0;margin:23px 0 27px;list-style:none;display:grid;gap:10px}
+.hh-home .hh-copy li {font-size:16px;line-height:1.45;padding:0;display:flex;align-items:baseline;gap:13px;margin:0}
+.hh-copy li::before {content:'';display:inline-block;flex:none;width:12px;height:7px;border-bottom:2px solid var(--hh-blue);border-left:2px solid var(--hh-blue);transform:translateY(-3px) rotate(-45deg);margin-left:2px}
+.hh-copy button.hh-cta,.hh-model-action button.hh-cta {
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  font-size:16px;font-weight:650;line-height:1.25; text-decoration:none; background:var(--hh-blue);
+  color:white; border:1px solid var(--hh-blue);border-radius:6px; padding:14px 23px;
+}
+.hh-copy button.hh-cta:hover,.hh-model-action button.hh-cta:hover {background:#114b6a;color:white}
+.hh-showroom,.catalogue-gallery .hh-stage {
+  background:radial-gradient(ellipse at 50% 48%,#fff 8%,#f6fbff 48%,#e3f2fc 100%);
+  border:1px solid #cfe2ed;border-radius:16px;overflow:hidden;isolation:isolate;
+}
+.hh-showroom {position:relative;min-width:0;padding:18px 20px 14px;box-shadow:inset 0 0 0 1px #fff9}
+.hh-models,.hh-view-tabs {
+  position:relative;display:flex;align-items:center;width:max-content;max-width:100%;padding:3px;
+  border-radius:9px;background:#fff;border:1px solid var(--hh-line);margin:0 auto;
+}
+.hh-models button,.hh-view-tabs button {border-radius:6px;min-height:36px;color:#335569;font-size:14px;font-weight:600;padding:7px 18px;white-space:nowrap}
+.hh-models button:hover,.hh-view-tabs button:hover {background:#e4f1f8}
+.hh-models [aria-pressed=true],.hh-view-tabs [aria-pressed=true],.hh-tools [aria-pressed=true] {color:#fff;background:#145c7e}
+.hh-models [aria-pressed=true]:hover,.hh-view-tabs [aria-pressed=true]:hover,.hh-tools [aria-pressed=true]:hover {background:#124f6a}
+.hh-stage {position:relative;isolation:isolate}
+.hh-showroom .hh-stage {height:clamp(318px,27.5vw,410px)}
+.hh-stage::before {
+  content:'';position:absolute;bottom:4%;height:9%;width:55%;left:22.5%;
+  background:radial-gradient(ellipse,#13293c30 0%,transparent 68%);filter:blur(5px);pointer-events:none;z-index:-1
+}
+.hh-showroom .hh-stage::after {
+  content:'';position:absolute;z-index:-1;width:82%;height:23%;left:9%;bottom:10%;
+  border-radius:50%;border:1px solid #b3d3e5;transform:rotate(-6deg);
+  box-shadow:0 0 0 10px #daecf530;pointer-events:none
+}
+.hh-stage .hh-render {position:absolute;inset:0;overflow:hidden;opacity:0}
+.hh-stage.hh-live .hh-render {opacity:1}
+.hh-stage.hh-live .hh-render canvas {display:block;cursor:grab;touch-action:none}
+.hh-stage.hh-live .hh-render canvas:active {cursor:grabbing}
+.hh-stage img.hh-poster {position:absolute;inset:4% 7% 12%;width:86%;max-width:86%;height:84%;aspect-ratio:auto;object-fit:contain;user-select:none;pointer-events:none}
+.hh-stage[data-sku=HR-012] img.hh-poster {inset:6% 9% 16%;width:82%;height:78%}
+.hh-showroom .hh-stage img.hh-poster {max-height:calc(94% - 46px)}
+.hh-stage button.hh-activate {position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;align-items:end;outline-offset:-3px}
+.hh-activate span,.hh-stage .hh-feedback,.hh-tools button {
+  display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:38px;
+  padding:8px 17px;color:#125674;border-radius:30px;background:#fffffff5;
+  font-weight:600;font-size:14px;line-height:1.3;border:1px solid #b7d4e3;box-shadow:0 4px 12px #213c5110
+}
+.hh-stage .hh-activate:hover span,.hh-tools button:hover {background:#145c7e;color:#fff;border-color:#145c7e}
+.hh-feedback {display:block;color:#125674;text-align:center;font-size:14px}
+.hh-stage .hh-feedback {position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%}
+.hh-stage[aria-busy] .hh-feedback::before {content:'';flex:none;height:14px;width:14px;border-radius:50%;border:2px solid #c1e2f3;border-top-color:#145c7e;animation:hh-wait .9s linear infinite}
+@keyframes hh-wait {to{transform:rotate(360deg)}}
+.hh-tools {position:absolute;display:flex;flex-direction:column;gap:8px;right:0;bottom:10px}
+.hh-stage .hh-tools button {padding:0;width:39px;height:39px}
+.hh-palette {display:flex;gap:12px;align-items:center;justify-content:center;margin:14px auto 0;min-height:42px}
+.hh-palette [role=group] {display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center}
+.hh-palette button {width:40px;height:40px;border-radius:50%}
+.hh-palette button::before {content:'';width:27px;height:27px;border-radius:50%;background:var(--hh-paint);box-shadow:inset 0 0 0 1px #183b502a}
+.hh-palette button[aria-pressed=true]::before {box-shadow:inset 0 0 0 1px #16303b24,0 0 0 3px #fff,0 0 0 5px #165e82}
+.hh-palette button:hover::before {outline:1px solid #17638a;outline-offset:3px}
+.hh-palette span {font-size:14px;line-height:1.3;color:#405568;min-width:102px}
+.hh-model-action {margin:0 0 12px}
+.catalogue-gallery .hh-model-action {margin:16px 0 0}
+.catalogue-gallery .hh-model-action button.hh-cta {width:100%}
+.hh-model-action button.hh-cta {padding:10px 15px;min-height:44px;font-size:16px;gap:9px;background:#e8f6fd;color:#125674;border-color:#96c7df}
+.hh-model-action .hh-cta svg:last-child {width:18px}
+.hh-view-tabs {margin-bottom:10px}
+.catalogue-gallery .hh-stage {aspect-ratio:4/3;max-height:340px;width:100%}
+.catalogue-gallery .hh-tools {right:10px}
+.hh-oem {display:grid;grid-template-columns:1fr 1.07fr;gap:clamp(24px,4vw,55px);background:#e7f5fd;padding:clamp(18px,3.5vw,40px);border:1px solid #cee4f0;border-radius:16px;align-items:center;margin:0 0 26px}
+.hh-oem .hh-copy h2 {font-size:clamp(28px,2.75vw,38px)}
+.hh-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hh-options button {display:grid;grid-template-columns:1fr auto;gap:10px 6px;align-items:center;padding:16px;background:white;border:1px solid #c8deeb;color:#125674;text-decoration:none;border-radius:12px}
+.hh-options button:hover {border-color:var(--hh-blue);box-shadow:0 5px 20px #1424330d}
+.hh-options img {height:clamp(135px,12vw,175px);width:100%;display:block;grid-column:1/-1;object-fit:contain}
+.hh-options span {font-size:14px;line-height:1.35;color:#405568}
+.hh-options strong {display:block;font-size:19px;color:#142433}
+@media(max-width:1050px){
+  .hh-palette {flex-direction:column;gap:5px}
+  .hh-palette span {text-align:center}
+  .hh-options button {padding:12px}
+  .hh-wrap {gap:30px}
+  .hh-home .hh-copy li {font-size:15px}
+  .hh-showroom {padding-inline:10px}
+}
+@media(max-width:790px){
+  .hh-wrap,.hh-oem {grid-template-columns:minmax(0,1fr);gap:24px}
+  .hh-wrap {max-width:550px;width:calc(100% - 40px)}
+  .hh-home .hh-copy h2 {font-size:clamp(30px,7.8vw,38px)}
+  .hh-copy .hh-kicker {font-size:12px;margin-bottom:12px}
+  .hh-showroom .hh-stage {height:clamp(260px,75vw,360px)}
+  .hh-home .hh-copy ul {gap:8px;margin:17px 0 22px}
+  .hh-palette button {width:36px;height:39px}
+  .hh-palette [role=group] {gap:1px}
+  .hh-palette button::before {width:24px;height:24px}
+  .hh-tools {bottom:0}
+  .hh-options img {height:clamp(115px,28vw,160px)}
+}
+@media(max-width:490px){
+  .hh-home .hh-copy p {padding-right:26px}
+  .hh-copy button.hh-cta {width:calc(100% - 35px)}
+  .hh-options {grid-template-columns:1fr;gap:10px}
+  .hh-options button {grid-template-columns:80px 1fr auto;padding:10px 15px 10px 8px;column-gap:12px}
+  .hh-options img {grid-column:1;height:78px}
+  .hh-options span {font-size:13px}
+  .hh-view-tabs button {padding-inline:12px;font-size:13px}
+}
+@media(max-width:375px){
+  .hh-palette button {width:33px}
+  .hh-palette button::before {width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){.hh-stage[aria-busy] .hh-feedback::before {animation:none}}
+
+/* The original page remains mounted while the configurator is expanded. */
+.hh-options button,.hh-model-action button.hh-cta,.hh-copy button.hh-cta {
+  font-family:inherit;text-transform:none;cursor:pointer;text-align:left;letter-spacing:normal;
+}
+.hh-options button {font-weight:400;line-height:1.35;min-width:0}
+.hh-copy button.hh-cta {text-transform:capitalize}
+.hh-home.hh-editing>.hh-wrap,.hh-oem.hh-editing>:is(.hh-copy,.hh-options){display:none}
+.hh-home.hh-editing {padding-block:26px}
+.hh-home #hh-designer {width:min(1160px,calc(100% - 120px));margin-inline:auto}
+.hh-oem.hh-editing {display:block;padding:0;border:0;background:transparent}
+#hh-designer {min-width:0;max-width:100%;outline:0;text-align:left}
+#hh-designer[hidden],#hh-designer [hidden]{display:none!important}
+.horay-catalog>#hh-designer {margin:0 auto 26px}
+#hh-designer .hh-loading {display:flex;align-items:center;justify-content:center;gap:20px;min-height:280px;background:#fff;border:1px solid #c8deeb;border-radius:14px;font-size:15px;color:#405568}
+#hh-designer .hh-loading button {border:1px solid #c8deeb;border-radius:6px;padding:8px 13px;color:#125674;background:#fff;cursor:pointer}
+@media(min-width:768px) and (max-width:1290px){
+  .hh-oem.hh-editing,.horay-catalog>#hh-designer {margin-inline:34px}
+}
+@media(max-width:767px){
+  .hh-home #hh-designer {width:calc(100% - 24px)}
+  .horay-contact-rail.hh-overlap,.horay-back-to-top.hh-overlap {visibility:hidden}
+}
+
+/* Only the enquiry opened from a design uses this compact layout. */
+dialog.horay-contact-dialog.hh-quote-dialog {
+  box-sizing:border-box;width:min(555px,94vw);max-height:92dvh;border:1px solid #c8deeb;
+  padding:clamp(16px,3vw,26px);border-radius:14px;color:#142433;background:#fff;
+  font:14px/1.4 Arial,sans-serif;overscroll-behavior:contain
+}
+dialog.hh-quote-dialog::backdrop {background:#10253575}
+dialog.hh-quote-dialog .catalogue-enquiry-model {margin:0 78px 10px 0;color:#142433;font-size:18px;font-weight:600;min-height:34px;display:flex;align-items:center}
+dialog.hh-quote-dialog form {margin:0;display:grid;gap:10px}
+dialog.hh-quote-dialog form label {display:grid;gap:4px;font-size:14px;font-weight:500;color:#26485d;margin:0}
+dialog.hh-quote-dialog form :is(input:not([type=submit],[type=hidden],[type=file]),textarea){
+  font:16px/1.4 Arial,sans-serif;color:#142433;background:white;box-sizing:border-box;border:1px solid #c1d7e4;border-radius:7px;
+  min-width:0;width:100%;margin:0;padding:8px 10px;min-height:40px
+}
+dialog.hh-quote-dialog form textarea {max-height:26dvh}
+dialog.hh-quote-dialog form [type=submit] {
+  width:100%;border-radius:6px;background:#17638a!important;color:white!important;
+  padding:12px 15px;line-height:1.4;min-height:44px;border:0;margin:0;font-size:15px;font-weight:600;cursor:pointer
+}
+dialog.hh-quote-dialog>button[type=button] {position:absolute;right:16px;top:16px;background:#edf6fb;color:#125674;border-radius:6px;font:600 14px/1.3 Arial,sans-serif;border:0;padding:9px 12px;cursor:pointer}
+dialog.hh-quote-dialog .horay-attachments small {line-height:1.4;color:#405568;font-size:12px;font-weight:400}
+dialog.hh-quote-dialog form .horay-form-result:empty {display:none}

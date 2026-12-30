@@ -1,3 +1,3 @@
-# horayhelmet
+# HORAYHELMET
 
-Public preview with 34 static pages. Publish from the main branch root using GitHub Pages. Forms demonstrate the interface without transmitting submissions or attachments.
+Front-end preview for design review. Enquiries, attachments and subscriptions are not submitted. The interactive helmet configurator runs in the browser.

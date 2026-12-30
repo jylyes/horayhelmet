@@ -1,0 +1,45 @@
+.hh-factory {
+  margin: 0 0 34px;
+  scroll-margin-top: 12px;
+}
+.hh-factory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.horay-about-body .hh-factory-grid {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 27fr);
+}
+.hh-factory figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #cee4f0;
+}
+.hh-factory figcaption {
+  padding: 14px 18px;
+  text-align: left;
+  line-height: 1.3;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 700;
+  color: #142433;
+}
+.hh-factory img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Allow for the fixed contact rail when there is no longer a wide page gutter. */
+@media (min-width: 768px) and (max-width: 1272px) {
+  .hh-factory { padding-right: min(34px, 636px - 50vw); }
+}
+@media (max-width: 767px) {
+  /* The theme measures only the desktop navigation for scroll padding. */
+  .hh-factory { scroll-margin-top: 96px; }
+  .hh-factory h2 { font-size: clamp(25px, 5vw, 32px); text-wrap: balance; }
+}
+@media (max-width: 680px) {
+  .hh-factory-grid, .horay-about-body .hh-factory-grid { grid-template-columns: minmax(0, 1fr); }
+  .hh-factory figcaption { padding: 12px 14px; }
+}

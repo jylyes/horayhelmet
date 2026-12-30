@@ -1,0 +1,421 @@
+<template><style>*{box-sizing:border-box}
+:host{--ink:#191c20;--muted:#67717b;--edge:#e2e5e7;--red:#ec462f;--bar:76px;--paper:#f2f4f5;--pad:clamp(24px,3vw,52px);font-family:Inter,"Segoe UI",Arial,"Microsoft YaHei",sans-serif;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+body,h1,h2,h3,p,dl,dd{margin:0}body{background:white}button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;transition:background .18s,color .18s,border-color .18s,box-shadow .18s;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{color:var(--red)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #288ccb;outline-offset:2px}button:active{transform:translateY(1px)}
+[hidden]{display:none!important}svg{flex:none;vertical-align:middle}header,main,.settings,.purchase,.modal-head,.row,.header-actions,.config-head,.spec,.link,.wordmark,.product-type,.finishes,.tools,.modes,.modalFoot,.positions,.inputs,.slider,#stage-bottom,#orbitHint,#strapBox,#strapsPalette,#badge{display:flex;align-items:center}
+header{height:var(--bar);padding:0 var(--pad);border-bottom:1px solid var(--edge);gap:23px;background:white;position:relative;z-index:5}
+.wordmark{gap:9px;color:#111419;white-space:nowrap;letter-spacing:-1.05px;font:bold 23px Arial,sans-serif}
+.wordmark>span{font-weight:1000;transform:skew(-10deg) scaleX(1.01);-webkit-text-stroke:.65px}
+.wordmark svg{width:39px;height:31px;color:var(--red)}
+.studio-tag{border-left:1px solid #d5d9dd;padding:4px 0 4px 22px;color:#626a73;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.header-actions{margin-left:auto;gap:22px}.header-actions button{font-size:13px;height:39px;gap:8px}.header-actions svg{width:17px}#save{border:1px solid #d8dde1;border-radius:9px;padding:0 17px}
+main{align-items:stretch;min-height:calc(100svh - var(--bar))}
+#stage{flex:1;min-width:0;position:sticky;align-self:flex-start;top:0;height:calc(100svh - var(--bar));min-height:580px;background:radial-gradient(ellipse 80% 54% at 51% 34%,#fff 5%,#f8f9fa 55%,#eef1f3 100%);isolation:isolate;overflow:hidden}
+#stage.full{position:fixed;inset:0;z-index:99;min-height:0;height:100dvh}
+.stage-top{position:absolute;z-index:3;top:36px;left:var(--pad);right:var(--pad);pointer-events:none}
+.stage-top button,.modes{pointer-events:auto}.product-title{width:max-content}
+.product-type,.eyebrow{font-size:10px;line-height:1.5;color:#626b74;font-weight:700;letter-spacing:1.75px;text-transform:uppercase;gap:8px}
+.product-type:before{content:"";display:block;height:2px;width:20px;background:var(--red)}
+h1{font:italic 1000 52px/.99 Arial,sans-serif;letter-spacing:-2.3px;-webkit-text-stroke:1.4px;margin:7px 0 11px -2px}
+.spec{color:#5e6771;font-size:13px;font-weight:500;gap:11px}.spec i{width:3px;height:3px;background:#939ba1;border-radius:50%}
+.modes{position:absolute;left:50%;top:-3px;transform:translateX(-50%);background:#e5e9ecdf;padding:4px;border-radius:30px;gap:2px;white-space:nowrap}
+.modes button{height:35px;font-size:13px;padding:0 17px;border-radius:25px;color:#646e79;gap:7px}
+.modes button[aria-pressed=true]{background:white;color:#171c20;box-shadow:0 2px 5px #222e3b14}
+.modes svg,#orbitHint svg{width:17px;height:17px}
+.round,#views,.tools{border-radius:32px;background:#ffffffed;box-shadow:0 2px 4px #1b273109,0 5px 15px #15233308;border:1px solid #131a230c}
+.round{width:42px;height:42px}.round svg{width:18px;height:18px}
+#expand{position:absolute;right:0;top:-2px}#expand.active>svg,#spin.active>svg{display:none}
+#viewport{position:absolute;inset:12% 3.5% 20%;z-index:1}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.moving{cursor:grabbing}
+.floor{width:67%;position:absolute;bottom:18.3%;left:50%;transform:translateX(-50%);height:12%;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,#24314026,#34404a0c 56%,transparent 100%);filter:blur(7px)}
+.floor div{position:absolute;inset:20% 7% 24% 12%;background:radial-gradient(closest-side,#1f29333b,transparent);transform:rotate(-3deg)}
+.stretch .floor{width:45%;opacity:.62}
+#stage-bottom{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:54px;justify-content:space-between;height:49px;pointer-events:none}
+#stage-bottom>*{pointer-events:auto}#orbitHint{position:absolute;color:#69727b;gap:7px;font-size:12px;font-weight:500;left:50%;top:-37px;transform:translateX(-50%);white-space:nowrap;pointer-events:none;user-select:none}
+#orbitHint svg{width:19px;height:19px}
+.tools{height:49px;padding:0 8px;gap:1px;position:absolute;left:50%;transform:translateX(-50%)}.tools button{border-radius:25px;width:36px;height:36px}.tools button:hover,#expand:hover,#views:hover,.round:hover{background:#f9f9fa}
+.tools button svg{width:18px;height:18px}.tools .spin{width:auto;padding:0 13px 0 10px;font-size:12px;gap:7px;white-space:nowrap}.spin svg{width:14px!important;height:14px!important;fill:currentColor}.tools b{font-weight:600}.tools .spin.active{color:var(--red)}
+.tools i{width:1px;height:16px;background:#dadddf;margin:0 4px}
+#presets{margin-left:auto;position:relative}#views{height:40px;padding:0 14px;font-size:12px;gap:7px}#views svg{width:16px}#views svg:last-child{width:14px}
+#angles{position:absolute;bottom:48px;right:0;border-radius:14px;background:white;box-shadow:0 6px 32px #1c263322;min-width:137px;padding:7px;border:1px solid #10212f12}
+#angles button{padding:9px 13px;width:100%;font-weight:500;justify-content:flex-start;font-size:13px;border-radius:8px;white-space:nowrap}#angles button:hover{background:var(--paper)}
+#badge{position:absolute;bottom:18px;left:var(--pad);font-size:11px;line-height:1.3;gap:6px;color:#69717a}
+.mark{width:6px;height:6px;display:inline-block;background:#85909a;border-radius:50%}
+aside{background:white;width:clamp(394px,31.5vw,495px);flex:none;border-left:1px solid var(--edge);display:flex;flex-direction:column}
+.settings,.purchase{align-items:stretch;flex-direction:column;padding:0 clamp(28px,2.6vw,47px)}
+.settings{flex:1;padding-top:clamp(26px,4.1vh,54px)}.config-head,.row,.modal-head{justify-content:space-between}
+h2{font-size:29px;letter-spacing:-1.1px;line-height:1.25;font-weight:650}h3{font-size:15px;letter-spacing:-.18px;font-weight:650;line-height:22px}
+.light,.link{font-size:12px;gap:6px;font-weight:550;height:30px;color:#616a74}.light svg,.link svg{width:15px}.link{color:#2f3843}
+.setting{padding:clamp(19px,3.25vh,37px) 0;border-bottom:1px solid var(--edge)}.paint-section{padding-top:clamp(24px,4vh,40px)}
+#colorName,.muted{font-size:13px;color:#646d76}#colorName{font-weight:500}
+.swatches{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:19px 3px 3px}
+.swatches button,#strapsPalette button{position:relative;border-radius:50%;width:clamp(31px,2.45vw,41px);aspect-ratio:1;box-shadow:0 0 0 1px #00000010,inset 0 -2px 6px #14161820}
+.swatches button:after,#strapsPalette button:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent}
+.swatches button[aria-pressed=true]:after,#strapsPalette button[aria-pressed=true]:after{border-color:var(--ink)}
+.swatches button:hover:after,#strapsPalette button:hover:after{border-color:var(--red)}
+.finishes,.positions,.modalFoot{gap:10px;margin-top:15px}
+.finishes button,.positions button,.modalFoot button{flex:1;border:1px solid #dce0e4;border-radius:10px;font-size:13px;font-weight:550;gap:10px;height:49px}
+.finishes button{justify-content:flex-start;padding:0 14px}
+.finishes button[aria-pressed=true],.positions button[aria-pressed=true]{border-color:#252b31;box-shadow:inset 0 0 0 .5px var(--ink);background:#f8f9f9}
+.finishes svg{margin-left:auto;width:15px;stroke-width:2.4}.finishes [aria-pressed=false] svg{visibility:hidden}
+.sphere{width:22px;height:22px;border-radius:50%;display:block;background:radial-gradient(ellipse 51% 21% at 45% 18%,#fff,#eee8 36%,transparent 77%),linear-gradient(155deg,#424850 5%,#bcbfc3 27%,#15181d 50%,#393d45 67%,#171a20 81%,#a7aaae);box-shadow:inset -1px -1px 3px #18181852}
+.sphere.matte{background:radial-gradient(ellipse farthest-corner at 33% 22%,#8b8e93,#474a4f 50%,#181a1d)}
+.kit{display:grid;gap:20px}.kit h3{font-size:14px;font-weight:600}.switch{height:23px;width:41px;border-radius:18px;background:#cdd2d7;justify-content:flex-start;padding:3px}.switch:before{content:"";display:block;width:17px;height:17px;border-radius:100%;background:white;box-shadow:0 1px 3px #24242428;transition:transform .18s}
+.switch[aria-checked=true]{background:#22272d}.switch[aria-checked=true]:before{transform:translateX(18px)}
+#strapsPalette{gap:16px;margin-right:6px}#strapsPalette button{width:20px}#strapsPalette button:after{inset:-4px}
+.branding{border:0;padding-top:clamp(14px,2.6vh,32px)}
+#upload{width:100%;height:clamp(76px,10.3vh,103px);border:1.4px dashed #b6bfc7;border-radius:12px;background:#fafbfb;gap:13px;margin-top:12px;text-align:left}
+#upload:hover,#upload.dragging{background:#fff5f2;border-color:var(--red)}#upload svg{width:22px;height:22px}
+#upload strong{font-weight:600;font-size:13px}#upload small{display:block;font-size:11px;color:#636d78;font-weight:400;margin-top:5px}
+#brandBox{margin-top:10px}.positions button{height:36px;font-size:12px}.positions{gap:6px;margin:10px 0 14px}
+#brandText,#brandFile{gap:9px}#brandBox .row button{width:32px;height:32px}#brandBox svg{width:17px}#word{flex:1;min-width:0}
+input:not([type=range],[type=color]),textarea{font-size:14px;width:100%;border:1px solid #cdd4db;border-radius:9px;padding:10px 12px;background:#fff}
+#ink{width:35px;height:35px;border-radius:8px;border:1px solid #dce0e5;background:none;cursor:pointer;padding:3px}
+#fileThumb{width:60px;height:38px;object-fit:contain;border-radius:6px;background:#e8ebee}
+#fileName{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.slider{font-size:12px;gap:14px;color:#4e5861;margin-top:9px}.slider span{width:59px}.slider input{min-width:0;flex:1;accent-color:var(--ink);height:14px}.slider output{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.purchase{padding-top:19px;padding-bottom:clamp(16px,3vh,32px);border-top:1px solid var(--edge);gap:12px}
+.mainAction,.modalFoot button.mainAction{color:white;border:0;background:var(--red);height:54px;border-radius:11px;justify-content:space-between;padding:0 21px;font-weight:650;font-size:15px;letter-spacing:-.14px}
+.mainAction:not(:disabled):hover{background:#d33720;color:white}.footnote,.fine{font-size:12px;color:#68717c;line-height:1.46}.footnote{text-align:center}
+#stage.photographic{background:#fff}.photographic .floor{display:none}#photobox{position:absolute;inset:14% 0 20%;display:flex;align-items:center;justify-content:center;touch-action:pan-y}#real{width:90%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#prev,#next{position:absolute;left:6%}#next{left:auto;right:6%}.photo-strip{display:flex;justify-content:center;gap:8px;width:100%}
+.photo-strip button{background:white;width:min(13%,64px);aspect-ratio:1;border:1px solid #dce0e4;border-radius:10px;overflow:hidden}.photo-strip button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.photo-strip img{width:100%;height:100%;object-fit:contain}
+dialog{width:min(494px,94vw);max-height:94dvh;border:0;border-radius:21px;padding:26px 30px 23px;color:var(--ink);box-shadow:0 20px 90px #10161f36}dialog::backdrop{background:#10161f70;backdrop-filter:blur(6px)}
+.modal-head h2{font-size:23px;letter-spacing:-.6px}.modal-head button{height:34px;width:34px;border-radius:50%;background:var(--paper)}
+.modal-products{background:#f1f4f6;display:flex;align-items:center;gap:5%;border-radius:12px;margin:20px 0;padding:10px 12px}
+.visual{width:52%}.visual img{width:100%;display:block}.modal-products h2{font-size:30px;font-style:italic;margin:4px 0}.modal-products .spec{font-size:12px}
+dl{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}dt{color:#616d78}dd{text-align:right;overflow-wrap:anywhere;font-weight:550}
+.inputs{gap:12px;margin:20px 0 14px}.inputs label{flex:1;font-size:12px;font-weight:600}.inputs input{display:block;margin-top:6px;font-weight:400}
+.modalFoot button.mainAction,.modalFoot button{height:46px;justify-content:center;font-size:13px;padding:0 8px}.modalFoot svg{width:17px}
+#modalMsg{font-size:12px;text-align:center;line-height:1.5;color:#495564}#modalMsg:not(:empty),textarea{margin-top:12px}
+#toast{position:fixed;opacity:0;left:50%;bottom:26px;transform:translate(-50%,10px);background:#191f25;color:white;font-size:13px;border-radius:13px;padding:13px 22px;z-index:150;transition:.2s;pointer-events:none;max-width:90%;width:max-content}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+html[lang=zh] h2,html[lang=zh] h3{letter-spacing:0}
+.zone-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zone-colors label{display:flex;align-items:center;position:relative;gap:10px;padding:9px 12px;border:1px solid #dce0e4;border-radius:10px;cursor:pointer}
+.zone-colors label:hover{border-color:#777e85;background:#fafbfc}
+.zone-colors label:focus-within{outline:2px solid #288ccb;outline-offset:2px}
+.zone-colors i{width:26px;height:26px;flex:none;border-radius:7px;box-shadow:inset 0 0 0 1px #00000012}
+.zone-colors span{display:grid;gap:3px}
+.zone-colors b{font-size:12px;font-weight:600}
+.zone-colors output{font:11px/1.2 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.2px;color:#626b74}
+.zone-colors svg{width:15px;height:15px;margin-left:auto;color:#67717b}
+.zone-colors input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}
+.zone-colors label:has(input:disabled){opacity:.5}
+/* This stylesheet lives inside the model's shadow root. */
+:host {
+  --ink:#142433;--edge:#d5e5ef;--paper:#f1f9fe;--muted:#405568;
+  --blue:#17638a;--red:var(--blue);--pad:24px;
+  display:block;background:white;border:1px solid #c8deeb;border-radius:14px;
+  color:var(--ink);font:14px/1.38 Arial,"Microsoft YaHei",sans-serif;text-align:left;
+  letter-spacing:normal;text-transform:none;
+}
+:host([hidden]){display:none!important}
+button{font-family:inherit;min-width:0}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--blue)}
+.studio-bar,.studio-models,.studio-actions,.studio-title{display:flex;align-items:center}
+.studio-bar{padding:13px var(--pad);gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
+.studio-title{color:var(--blue);gap:10px}
+.studio-title h2{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.4px}
+.studio-models{gap:2px;border-radius:9px;padding:3px;background:#edf5fa}
+.studio-models button{font-size:14px;color:var(--muted);min-height:34px;padding:0 16px;border-radius:6px}
+.studio-models button[aria-pressed=true]{color:white;background:#145c7e}
+.studio-models button:hover:not([aria-pressed=true]){background:white;color:var(--blue)}
+.studio-actions{margin-left:auto;gap:12px}
+.studio-actions button{height:38px;color:var(--blue);font-size:13px;gap:6px;border-radius:6px;padding:0 8px}
+.studio-actions svg{width:17px;height:17px}
+.studio-actions #save{border:1px solid #b9d7e9;height:38px;color:var(--blue);padding:0 12px;border-radius:6px}
+.studio-actions #collapse{color:#324a5b}
+.studio-actions button:hover,.studio-actions #save:hover{color:#114b6a;background:#edf7fc}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(358px,36%,430px);min-height:0;align-items:stretch;border-radius:0 0 14px 14px;background:var(--paper)}
+#stage:not(.full){
+  width:100%;min-height:0;height:clamp(490px,calc(100svh - 158px),672px);max-height:100%;
+  top:var(--hh-head,72px);position:sticky;border-radius:0 0 0 14px;
+}
+#stage:not(.photographic){background:radial-gradient(ellipse at 50% 43%,white 9%,#f3faff 58%,#e6f3fb)}
+.stage-top{top:20px}
+h1{font:600 26px/1.1 Arial,sans-serif;color:#142433;letter-spacing:-.5px;-webkit-text-stroke:0;margin:5px 0}
+.product-type{font-size:10px;letter-spacing:.9px;color:var(--blue)}
+.product-type:before{width:14px}
+.spec{color:var(--muted);font-size:12px}
+.modes{left:auto;right:50px;transform:none;top:0;border-radius:9px;background:#e2eef6;padding:3px}
+.modes button{height:34px;border-radius:6px;padding:0 12px;color:#3b576a}
+.modes button[aria-pressed=true]{color:var(--blue)}
+.round{height:38px;width:38px}
+#expand{top:0}
+#viewport{inset:69px 2% 111px}
+#photobox{inset:84px 0 108px;touch-action:pan-y}
+#stage-bottom{bottom:37px;height:44px}
+#orbitHint{font-size:12px;top:-25px;color:var(--muted);white-space:nowrap}
+#badge{left:50%;transform:translateX(-50%);white-space:nowrap;color:#536d80;font-size:11px;bottom:12px}
+.mark{background:#467e9c}
+#angles{max-height:calc(100svh - 235px);overflow-y:auto;overscroll-behavior:contain}
+.tools{height:44px}.tools,#views,.round{color:#173f57;border:1px solid #d3e4ee}
+#large{padding:0;border:0;border-radius:12px;width:min(1280px,96vw);height:min(900px,94dvh);max-width:96vw;max-height:94dvh}
+#stage.full{position:relative;inset:auto;min-height:0;width:100%;height:100%}
+dialog::backdrop{background:rgba(12,34,49,.52)}
+aside{border-radius:0 0 14px 0;width:auto;min-width:0;border-color:var(--edge)}
+.settings,.purchase{padding-inline:var(--pad)}
+.settings{padding-top:17px}
+.config-head h2{font-size:22px;letter-spacing:-.45px}
+.light,.link{font-size:13px;color:#145c7e}
+.setting{padding:14px 0}
+.paint-section{padding-top:15px}
+h3,.kit h3{font-size:14px;letter-spacing:0}
+#colorName,.muted{color:var(--muted)}
+.swatches{margin:13px 4px 4px;gap:9px}
+.swatches button{width:31px}
+.paint-section:has(.zone-colors) .swatches{justify-content:flex-start;gap:22px;margin-bottom:17px}
+.swatches button[aria-pressed=true]:after,#strapsPalette button[aria-pressed=true]:after{border-color:var(--blue)}
+.zone-colors label,.finishes button,.positions button,#upload,.modalFoot button{border-radius:7px;border-color:#c1d7e4}
+.zone-colors label{gap:8px;padding:8px 9px}
+.zone-colors label:hover,#upload:hover,#upload.dragging{background:#f2faff;border-color:#17638a}
+.finishes{margin-top:10px}.finishes button{height:42px;padding:0 12px}
+.finishes button[aria-pressed=true],.positions button[aria-pressed=true]{color:#125674;border-color:#17638a;background:#eaf6fc;box-shadow:none}
+.switch[aria-checked=true]{background:#17638a}
+.kit{gap:13px}
+#upload{margin-top:8px;height:68px;color:var(--blue);background:#f6fbfe}
+#upload strong{font-size:14px}
+.purchase{background:white;border-radius:0 0 14px 0;padding-block:15px;gap:9px}
+.mainAction{background:#17638a;color:white;height:46px;border-radius:6px;font-size:15px;font-weight:600}
+.mainAction:not(:disabled):hover{color:white;background:#114b6a}
+.footnote{font-size:11px;color:#536b7a}
+.slider input{accent-color:var(--blue)}
+#loadingModel{position:absolute;z-index:3;inset:24% 0;display:grid;place-content:center;justify-items:center;gap:15px;font-weight:550;color:var(--muted)}
+#loadingModel:before{content:"";width:28px;height:28px;border-radius:50%;border:3px solid #dbe8f0;border-top-color:#17638a}
+@media(prefers-reduced-motion:no-preference){
+  #loadingModel:before{animation:studio-progress .9s linear infinite}
+  @keyframes studio-progress{to{transform:rotate(1turn)}}
+}
+main[aria-busy] #viewport,main[aria-busy] #stage-bottom,main[aria-busy] #badge{visibility:hidden}
+main[aria-busy] aside{opacity:.56}
+#summary{overscroll-behavior:contain;scrollbar-width:thin;border-radius:14px}
+#summary .inputs label,#summary .inputs input{min-width:0}
+#summary .inputs,#summary .modal-products{margin:14px 0}
+#summary .visual img{max-height:103px;object-fit:contain}
+#summary .fine{line-height:1.45;color:#405568}
+#summary .modalFoot{margin-top:13px}
+#summary .modalFoot button{height:42px}
+#requestQuote{width:100%;margin-top:10px;height:46px}
+#copyFallback{height:130px;resize:vertical}
+#toast{background:#142433}
+@media(max-width:1160px){
+ :host{--pad:18px}
+ .studio-bar{gap:14px}
+ .studio-actions{gap:5px}
+ #views span,.spin b{display:none}
+ .tools .spin{padding:0;width:36px}
+ #views{padding-inline:10px}
+ .product-type{display:none}
+ .stage-top h1{margin-top:0}
+ .modes button{padding:0 9px;font-size:12px}
+}
+@media(max-width:990px){
+ .studio-title h2{font-size:17px}
+ .studio-models button{padding-inline:11px;font-size:13px}
+ .studio-actions #save span{display:none}
+ .studio-actions #save{border:0;padding:0 8px}
+ .modes button svg{display:none}
+ .modes{right:44px}
+ .stage-top h1{font-size:22px}
+}
+@media(max-width:900px){
+ main{grid-template-columns:1fr;display:block}
+ #stage:not(.full){height:clamp(320px,39svh,430px);position:relative;top:auto;border-radius:0}
+ .product-type{display:flex}
+ .stage-top h1{margin-top:5px}
+ #viewport{inset:56px 2% 91px}
+ #photobox{inset:62px 0 86px}
+ #stage-bottom{bottom:30px;height:40px}
+ .tools{height:40px}.tools button{width:32px;height:32px}
+ #orbitHint{top:-22px;font-size:11px}
+ #badge{bottom:8px;font-size:10px}
+ .photo-strip button{width:min(12%,54px)}
+ aside{border:0;border-top:1px solid var(--edge);border-radius:0 0 14px 14px}
+ .settings,.purchase{width:100%;max-width:620px;margin:auto}
+ .settings{padding-top:15px}
+ .setting{padding-block:14px}
+ .swatches{max-width:400px}
+ .purchase{padding-bottom:18px}
+ .config-head h2{font-size:20px}
+ #angles{max-height:200px}
+}
+@media(max-width:900px) and (min-height:650px){
+ #stage:not(.full){position:sticky;top:var(--hh-head,85px);z-index:3}
+}
+@media(max-width:740px){
+ .studio-bar{display:grid;grid-template-columns:1fr auto;gap:8px;padding-block:10px}
+ .studio-title h2{font-size:16px}
+ .studio-title>svg{width:17px}
+ .studio-title{gap:6px}
+ .studio-actions{gap:3px;margin:0;grid-column:2;grid-row:1}
+ .studio-actions button,.studio-actions #save{height:34px;padding:0 6px;font-size:12px;gap:4px}
+ .studio-actions #collapse span,#lang svg,.product-type{display:none}
+ .studio-models{grid-row:2;grid-column:1/-1}
+ .studio-models button{flex:1;min-height:32px}
+ .stage-top{top:13px}.stage-top h1{margin:0 0 4px;font-size:21px}
+ #photobox{inset:56px 0 78px}
+ #next{right:2%}#prev{left:2%}
+ .spec{font-size:11px;gap:6px}
+ .round{width:33px;height:33px}
+ .modes{right:40px}
+ .modes button{height:29px}
+ #stage-bottom{bottom:29px}
+ #badge{font-size:9px;white-space:normal;width:94%;justify-content:center;text-align:center}
+ .photo-strip{gap:5px}
+ .tools{padding:0 5px;left:46%}
+ .tools .spin{width:32px}
+ #views{height:37px;gap:2px;padding-inline:7px}
+ .settings input[type=text],#summary input:not([type=range],[type=color]){font-size:16px}
+ .swatches button{width:clamp(25px,7vw,32px)}
+ .zone-colors i{width:23px;height:23px}
+ .positions button{font-size:11px}
+ #summary{padding:16px}
+ #summary .inputs{gap:8px;margin:10px 0}
+ #summary dl{gap:6px 12px}
+ #summary .visual img{max-height:84px}
+ #summary .modal-products{padding:8px 10px;margin:10px 0}
+ #summary .modal-products h2{font-size:23px}
+ #summary .modalFoot button{gap:5px;padding:0 4px}
+}
+@media(max-width:490px){
+ :host{--pad:13px}
+ .zone-colors label{gap:7px;padding:8px}
+ #summary .inputs input{padding:8px}
+ .slider span{width:52px}
+ #stage:not(.full){height:clamp(290px,39svh,366px)}
+}
+@media(max-width:380px){
+ :host{--pad:10px}
+ .studio-title>svg,.zone-colors svg,#views svg:last-child{display:none}
+ .studio-title h2{font-size:14px}
+ .studio-actions button,.studio-actions #save{padding:0 4px}
+ .modes{right:36px}.modes button{font-size:11px;padding:0 7px}
+ .tools button,.tools .spin{width:29px}
+ .tools i{margin-inline:2px}
+ .tools{left:44%}
+ #views{width:33px}
+ .stage-top h1{font-size:18px}
+ .swatches{gap:5px}
+ .spec{font-size:10px}
+ .zone-colors{gap:7px}
+ .zone-colors i{width:20px;height:20px}
+ .zone-colors label{gap:6px;padding:7px}
+ .zone-colors b,.zone-colors output{font-size:11px}
+ .finishes button{gap:6px;padding:0 7px}
+ #summary dl{font-size:12px}
+ #summary{padding:13px}
+ .inputs{flex-wrap:wrap}
+ .modalFoot button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="studio-bar">
+<div class="studio-title"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><h2 data-i="studio"></h2></div>
+<div role="group" class="studio-models" data-tip="models"><button type="button" data-sku="HR-008" aria-pressed="true">HR-008</button><button type="button" data-sku="HR-012" aria-pressed="false">HR-012</button></div>
+<div class="studio-actions">
+<button type="button" id="lang"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>中文</span></button>
+<button type="button" id="save" data-tip="save"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span data-i="save"></span></button>
+<button type="button" id="collapse" data-tip="collapse"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span data-i="collapse"></span></button>
+</div></div>
+<main inert aria-busy="true">
+<section id="stage">
+  <div class="stage-top">
+    <div class="product-title">
+      <div class="product-type" data-i="type"></div>
+      <h1>HR-008</h1>
+      <div class="spec"><span>L</span><i></i><span>54–62 cm</span></div>
+    </div>
+    <div class="modes">
+      <button id="modelMode" aria-pressed="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span data-i="model"></span></button>
+      <button id="photoMode" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg><span data-i="photos"></span></button>
+    </div>
+    <button class="round" id="expand" data-tip="expand"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></span></button>
+  </div>
+  <div id="loadingModel" role="status"><span data-i="loading">Loading 3D preview…</span></div>
+  <div class="floor" aria-hidden="true"><div></div></div>
+  <div id="viewport"><canvas id="view" tabindex="0" data-tip="hint"></canvas></div>
+  <div id="photobox" hidden>
+    <img id="real" alt="HR-008">
+    <button class="round" id="prev" data-tip="prev"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="round" id="next" data-tip="next"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div id="stage-bottom">
+    <div id="orbitHint"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg><span id="hint"></span></div>
+    <div class="tools" id="modelTools">
+      <button class="spin" data-tip="spin" id="spin"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></span><b data-i="spin"></b></button>
+      <i></i>
+      <button id="minus" data-tip="minus"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+      <button id="plus" data-tip="plus"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+      <i></i>
+      <button id="recenter" data-tip="recenter"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg></button>
+    </div>
+    <div id="presets">
+      <button id="views" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span data-i="views"></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+      <div id="angles" hidden></div>
+    </div>
+    <div class="photo-strip" id="thumbs" hidden></div>
+  </div>
+  <div id="badge"><span class="mark"></span><span id="disclaimer"></span></div>
+</section>
+<aside>
+ <div class="settings">
+  <div class="config-head"><h2 data-i="customize"></h2><button class="light" id="reset"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i="reset"></span></button></div>
+  <div class="setting paint-section">
+    <div class="row"><h3 data-i="color"></h3><span id="colorName"></span></div>
+    <div class="swatches" id="swatches"></div>
+    <div class="zone-colors">
+      <label><i id="upperChip"></i><span><b data-i="upper"></b><output id="upperCode" for="upper"></output></span><input id="upper" type="color" data-tip="upper" value="#e6e6ee"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"/><path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"/><path d="m2 22 .414-.414"/></svg></label>
+      <label><i id="rimChip"></i><span><b data-i="rim"></b><output id="rimCode" for="rim"></output></span><input id="rim" type="color" data-tip="rim" value="#ff591e"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"/><path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"/><path d="m2 22 .414-.414"/></svg></label>
+    </div>
+  </div>
+  <div class="setting">
+    <h3 data-i="finish"></h3>
+    <div class="finishes">
+      <button id="gloss" data-finish="gloss" aria-pressed="true"><i class="sphere"></i><span data-i="gloss"></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button id="matte" data-finish="matte" aria-pressed="false"><i class="sphere matte"></i><span data-i="matte"></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="setting kit">
+    <div class="row"><h3 id="straps-label" data-i="straps"></h3><button role="switch" aria-checked="true" class="switch" id="straps" aria-labelledby="straps-label"></button></div>
+    <div class="row" id="strapBox" hidden><span class="muted" data-i="strap"></span><div id="strapsPalette"></div></div>
+  </div>
+  <div class="setting branding">
+    <div class="row"><h3 data-i="branding"></h3><button class="link" id="textToggle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></svg><span data-i="addText"></span></button></div>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <button id="upload"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span><strong data-i="upload"></strong><small data-i="formats"></small></span></button>
+    <div id="brandBox" hidden>
+      <div id="brandText" class="row" hidden><input id="word" type="text" maxlength="18" spellcheck="false" data-tip="word"><label id="inkBox"><input type="color" value="#ffffff" id="ink" data-tip="ink"></label><button id="removeText" data-tip="remove"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+      <div id="brandFile" class="row" hidden><img id="fileThumb" alt=""><span id="fileName"></span><button id="removeFile" data-tip="remove"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+      <div class="positions"><button data-side="both" data-i="both"></button><button data-side="left" data-i="left"></button><button data-side="right" data-i="right"></button></div>
+      <label class="slider"><span data-i="width"></span><input type="range" min="38" max="126" id="scale" value="100"><output for="scale">100%</output></label>
+      <label class="slider"><span data-i="offset"></span><input type="range" min="-46" max="82" id="shift" value="0"><output for="shift">0</output></label>
+    </div>
+  </div>
+ </div>
+ <div class="purchase">
+   <button class="mainAction" id="review"><span data-i="review"></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+   <span class="footnote" data-i="footnote"></span>
+ </div>
+</aside>
+</main>
+<dialog id="summary" aria-labelledby="summaryTitle">
+ <div class="modal-head"><h2 id="summaryTitle" data-i="summary"></h2><button id="close" data-tip="close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+ <div class="modal-products"><div class="visual"><img id="draftImage" alt=""></div><div><div class="eyebrow">HORAYHELMET</div><h2>HR-008</h2><div class="spec">L · 54–62 cm</div></div></div>
+ <dl id="fields"></dl>
+ <div class="inputs">
+  <label><span data-i="qty"></span><input type="number" inputmode="numeric" min="1" max="99999999" placeholder="500" id="qty"></label>
+  <label><span data-i="market"></span><input id="market" type="text" maxlength="60" placeholder="United Kingdom"></label>
+ </div>
+ <div class="inputs pantoneRow"><label><span data-i="pantone"></span><input type="text" id="pantone" maxlength="64" placeholder="PANTONE 165 C"></label></div>
+ <p class="fine" data-i="notice"></p>
+ <div class="modalFoot"><button id="copy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i="copy"></span></button><button id="export"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span data-i="export"></span></button></div>
+ <button class="mainAction" id="requestQuote"><span data-i="quote"></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+ <textarea id="copyFallback" hidden readonly></textarea>
+ <p id="modalMsg" role="status"></p>
+</dialog>
+<div id="toast" role="status"></div>
+
+<dialog id="large" data-tip="expand"></dialog></template>
