@@ -15,10 +15,12 @@ function syncEnquiryLinks(){
  const color=enquiryColor();
  const subject='Helmet '+sku+(color?' - '+color:'');
  for(const link of document.querySelectorAll('.catalogue-model-summary .catalogue-actions a,.horay-contact-rail a')){
+  if(link.getAttribute('href')?.startsWith('#'))continue;
   const url=new URL(link.href,location.href);
   if(url.protocol==='mailto:')link.href='mailto:'+contactEmail+'?subject='+encodeURIComponent(subject);
   else if(url.hostname==='wa.me')link.href=url.origin+url.pathname+'?text='+encodeURIComponent(subject);
-  else if(url.searchParams.get('model')===sku){
+  else if(link===railEnquiry||url.searchParams.get('model')===sku){
+   url.searchParams.set('model',sku);
    if(color)url.searchParams.set('color',color);else url.searchParams.delete('color');
    link.href=url.href;
   }
@@ -137,35 +139,76 @@ const floating=document.querySelector('#enquiry-fields')?.content.querySelector(
 const contactRail=document.createElement('aside');
 contactRail.className='horay-contact-rail';
 contactRail.setAttribute('aria-label','Quick contact');
-contactRail.innerHTML='<button class="horay-rail-toggle" type="button" aria-expanded="true" aria-controls="horay-rail-actions" aria-label="Collapse contact shortcuts">›</button><div id="horay-rail-actions" class="horay-rail-actions"><button type="button" class="horay-rail-enquiry">Contact Us</button><a class="horay-rail-whatsapp" href="https://wa.me/8618925843129" target="_blank" rel="noopener noreferrer" translate="no" aria-label="WhatsApp" title="WhatsApp"><span class="fab fa-whatsapp" aria-hidden="true"></span><span class="horay-rail-abbr" aria-hidden="true">WA</span></a><a class="horay-rail-email" aria-label="Email Mr. Liu" aria-describedby="horay-contact-email">✉<span id="horay-contact-email" class="horay-rail-email-tooltip" role="tooltip"></span></a></div>';
+// Use the compact contact menu when there is no side gutter for the full rail.
+const compactRail=matchMedia('(max-width: 1279px), (max-height: 450px)');
+contactRail.innerHTML=`
+ <div id="horay-rail-actions" class="horay-rail-actions">
+  <a class="horay-rail-enquiry" href="/horayhelmet/contact-us/#contact-enquiry-form" aria-label="Get a quote">
+   <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.75 13.4a4.1 4.1 0 0 1-4.1 4.1H11L5.9 21v-3.85a4.1 4.1 0 0 1-3-3.94V7a4.1 4.1 0 0 1 4.1-4.1h9.65A4.1 4.1 0 0 1 20.75 7z"/><path d="M7.5 8.2H16M7.5 12H13"/></svg>
+   <span>Quote</span>
+  </a>
+  <a class="horay-rail-whatsapp" target="_blank" rel="noopener noreferrer" translate="no" aria-label="WhatsApp">
+   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.9 7.28L3 20.5l1.27-4.34A8.5 8.5 0 1 1 20.5 12Z"/><path d="M9.3 7.7c-.35-.3-.92-.21-1.25.18-.67.77-.7 1.81-.11 3.04a11.08 11.08 0 0 0 5.17 5.14c1.21.56 2.31.44 2.99-.26.36-.43.4-.97.15-1.26l-2.07-1.08-.91 1.04a7.8 7.8 0 0 1-3.62-3.65l.92-1.06Z" fill="currentColor" stroke-width=".6"/></svg>
+   <span class="horay-rail-label">WhatsApp</span>
+  </a>
+  <a class="horay-rail-email" aria-label="Email" aria-describedby="horay-contact-email">
+   <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+   <span class="horay-rail-label">Email</span>
+   <span id="horay-contact-email" class="horay-rail-email-tooltip" role="tooltip"></span>
+  </a>
+ </div>
+ <button class="horay-rail-toggle" type="button" aria-controls="horay-rail-actions">
+  <svg class="rail-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  <svg class="rail-chat" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.75 13.4a4.1 4.1 0 0 1-4.1 4.1H11L5.9 21v-3.85a4.1 4.1 0 0 1-3-3.94V7a4.1 4.1 0 0 1 4.1-4.1h9.65A4.1 4.1 0 0 1 20.75 7z"/><path d="M7.5 8.2H16M7.5 12H13"/></svg>
+  <svg class="rail-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+ </button>`;
 const railEmail=contactRail.querySelector('.horay-rail-email');
 contactRail.querySelector('.horay-rail-whatsapp').href='https://wa.me/'+(contactInfo.salesPhone||'8618925843129');
 railEmail.href='mailto:'+contactEmail;
 railEmail.querySelector('.horay-rail-email-tooltip').textContent=contactEmail;
 const railToggle=contactRail.querySelector('.horay-rail-toggle');
 const railActions=contactRail.querySelector('.horay-rail-actions');
-railToggle.addEventListener('click',()=>{
- const open=railToggle.getAttribute('aria-expanded')!=='true';
+const railEnquiry=railActions.querySelector('.horay-rail-enquiry');
+if(document.getElementById('contact-enquiry-form'))railEnquiry.setAttribute('href','#contact-enquiry-form');
+
+function setRailOpen(open){
  railToggle.setAttribute('aria-expanded',String(open));
- railToggle.setAttribute('aria-label',open?'Collapse contact shortcuts':'Expand contact shortcuts');
- railToggle.textContent=open?'›':'‹';
+ railToggle.setAttribute('aria-label',open?'Collapse contact shortcuts':'Open contact shortcuts');
  railActions.hidden=!open;
+}
+function syncRailLayout(){
+ railEnquiry.querySelector('span').textContent=compactRail.matches?'Get a quote':'Quote';
+ setRailOpen(!compactRail.matches);
+}
+syncRailLayout();
+compactRail.addEventListener('change',syncRailLayout);
+railToggle.addEventListener('click',event=>{
+ setRailOpen(railActions.hidden);
+ if(!railActions.hidden && event.detail===0)railEnquiry.focus({preventScroll:true});
 });
-contactRail.querySelector('.horay-rail-enquiry').addEventListener('click',()=>{
+contactRail.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!railActions.hidden){
+  setRailOpen(false);
+  railToggle.focus({preventScroll:true});
+ }
+});
+function dismissRail(event){
+ if(compactRail.matches&&!railActions.hidden&&!contactRail.contains(event.target))setRailOpen(false);
+}
+document.addEventListener('click',dismissRail);
+document.addEventListener('focusin',dismissRail);
+railActions.addEventListener('click',event=>{
+ if(compactRail.matches&&event.target.closest('a'))setRailOpen(false);
+});
+// The designer keeps the buyer's configuration in place while requesting a quote.
+document.getElementById('hh-designer')?.addEventListener('horay:studio-enquiry',()=>{
  const dialog=document.createElement('dialog');
  dialog.className='horay-contact-dialog';
  dialog.setAttribute('aria-label','Send an enquiry');
  const clone=floating?.cloneNode(true)??document.createElement('form');
- if(requestedSku)clone.dataset.model=requestedSku;
  if(!floating){
   clone.dataset.horayForm='enquiries';
   clone.innerHTML='<label>Name or company<input name="contact-form-name" required></label><label>Phone or WhatsApp<input name="contact-form-phone" type="tel" required></label><label>Email<input name="contact-form-email" type="email" required></label><label>Message<textarea name="contact-form-message" required></textarea></label><button type="submit">Send enquiry</button><p class="horay-form-result" role="status"></p>';
- }
- if(model||requestedSku){
-  const note=document.createElement('p');
-  note.className='catalogue-enquiry-model';
-  note.textContent='Interested model: '+(model||requestedSku)+(enquiryColor()?' · '+enquiryColor():'');
-  clone.prepend(note);
  }
  bind(clone);
  clone.hidden=false;
@@ -214,7 +257,7 @@ backToTop.type='button';
 backToTop.className='horay-back-to-top';
 backToTop.setAttribute('aria-label','Back to top');
 backToTop.title='Back to top';
-backToTop.textContent='↑';
+backToTop.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v12"/></svg>';
 backToTop.hidden=true;
 document.body.append(backToTop);
 function updateBackToTop(){backToTop.hidden=window.scrollY<350;}
@@ -224,7 +267,7 @@ backToTop.addEventListener('click',()=>{
 });
 updateBackToTop();
 
-if(matchMedia('(max-width: 767px)').matches && railToggle.getAttribute('aria-expanded')==='true')railToggle.click();
+
 
 document.addEventListener('keydown',event=>{
  const toggle=event.target.closest('.elementor-menu-toggle[role="button"]');

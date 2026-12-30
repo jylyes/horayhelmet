@@ -1,9 +1,9 @@
 // Open the site's own quick enquiry, including its template fallback and existing submit handler.
 export function showQuote({ model, summary, quantity, market }, returnFocus) {
   const selector = 'dialog.horay-contact-dialog[open]';
-  const trigger = document.querySelector('.horay-contact-rail .horay-rail-enquiry');
-  if (!trigger || document.querySelector(selector) || !['HR-008', 'HR-012'].includes(model)) return false;
-  trigger.click();
+  const designer = document.getElementById('hh-designer');
+  if (!designer || document.querySelector(selector) || !['HR-008', 'HR-012'].includes(model)) return false;
+  designer.dispatchEvent(new Event('horay:studio-enquiry'));
   const dialog = document.querySelector(selector);
   const form = dialog?.querySelector('form[data-horay-form="enquiries"]');
   const message = form?.querySelector('textarea[name="contact-form-message"],textarea[name="form_fields[message]"]');

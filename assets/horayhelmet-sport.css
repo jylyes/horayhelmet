@@ -25,7 +25,13 @@ body :is(a,button,input,textarea,select):focus-visible{outline:2px solid #17638a
 .elementor-25 .elementor-element-2c633fc .elementor-button{background:#17638a!important;border-color:#17638a!important}
 .elementor-25 .elementor-element-d853ce5 .elementor-button:hover,
 .elementor-25 .elementor-element-2c633fc .elementor-button:hover{background:#114b6a!important}
+.hh-home .hh-models button[aria-pressed=false]:hover{color:#335569}
+.hh-oem .hh-options button:is(:hover,:focus) :is(span,strong){color:inherit}
 .cycling-design,.cycling-categories{background:#f1f9fe}
+/* The product and category templates omit the kit's dropdown colors. */
+body:not(.elementor-kit-12) .elementor-location-header nav.elementor-nav-menu--dropdown{
+ --e-global-color-astglobalcolor5:#fff;--e-global-color-6dd3bf2:#faf5f2;
+}
 /* The inherited Elementor dropdown text must stay visible on the light menu. */
 .elementor-location-header .elementor-nav-menu .sub-menu a.elementor-sub-item{
  color:#142433!important;background-color:#fff!important;opacity:1!important;visibility:visible!important;
@@ -78,7 +84,6 @@ body :is(a,button,input,textarea,select):focus-visible{outline:2px solid #17638a
 .horay-product-feature p,.horay-product-options p{color:#405568}
 .horay-product-options{margin:0 0 20px;background:#e7f5fd;border:1px solid #cee4f0;border-radius:16px;padding:clamp(18px,3vw,36px)}
 .horay-product-options a+a{margin-inline-start:12px}
-#products-enquiry input:not([type=hidden]),#products-enquiry textarea,#products-enquiry select{background:#fff;color:#142433;border-color:#a9c7db}
 @media(max-width:680px){.horay-product-feature{grid-template-columns:1fr}.horay-product-feature-flip img{order:0}}
 
 .horay-attachments{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:5px;padding:7px 0;width:100%;color:#142433;box-sizing:border-box}
@@ -107,29 +112,123 @@ form[data-horay-form=enquiries] .horay-attachments .horay-drop:is(:hover,:focus-
 .horay-attachments[inert]{opacity:.7}
 @media(hover:none),(max-width:500px){.horay-attachments .horay-drop span{display:none}}
 
-.horay-contact-rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:999;display:grid;width:48px;border-radius:12px 0 0 12px;overflow:hidden;box-shadow:0 5px 22px #14243335}
-.horay-contact-rail button,.horay-contact-rail a{display:grid;place-items:center;width:48px;min-height:46px;padding:6px 3px;border:0;border-radius:0;color:#fff!important;text-decoration:none!important;font:700 15px/1 system-ui,sans-serif;text-align:center;cursor:pointer}
-.horay-contact-rail .horay-rail-toggle{min-height:32px;background:#142433;font-size:24px}
-.horay-rail-actions[hidden]{display:none!important}
-.horay-contact-rail .horay-rail-enquiry{min-height:106px;writing-mode:vertical-rl;background:#17638a}
-.horay-contact-rail .horay-rail-whatsapp{background:#14754f}
-.horay-contact-rail .horay-rail-email{background:#125674;font-size:22px}
-.horay-contact-rail :is(button,a):hover{filter:brightness(1.15)}
-.horay-contact-rail :is(button,a):focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.horay-rail-whatsapp .fab{display:none}
-.horay-contact-dialog form label{display:grid;gap:5px;margin-bottom:9px}
-@media(max-width:600px){.horay-contact-rail{top:auto;bottom:64px;transform:none;width:42px}.horay-contact-rail button,.horay-contact-rail a{width:42px}}
-
-
-.horay-contact-rail{overflow:visible}
-.horay-contact-rail .horay-rail-toggle{border-radius:12px 0 0 0}
-.horay-contact-rail .horay-rail-email{position:relative;border-radius:0 0 0 12px}
-.horay-contact-rail .horay-rail-email-tooltip{
- display:none;position:absolute;right:100%;top:50%;transform:translateY(-50%);
- padding:9px 12px;border-radius:6px;background:#142433;color:#fff;
- font:600 14px/1.3 system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 10px #14243333
+.horay-contact-rail {
+  --rail-width:52px;
+  position:fixed;z-index:999;right:clamp(6px,50% - 669px,18px);top:50%;transform:translateY(-50%);
+  box-sizing:border-box;display:grid;gap:3px;width:max-content;
+  padding:6px 6px 2px;border:1px solid #dde7ed;border-radius:19px;
+  background:#fff;box-shadow:0 6px 24px #193d561c,0 1px 5px #193d560c;
 }
-.horay-contact-rail .horay-rail-email:is(:hover,:focus) .horay-rail-email-tooltip{display:block}
+.horay-rail-actions {display:grid;gap:3px}
+.horay-rail-actions[hidden],.horay-contact-rail .horay-rail-label {display:none}
+.horay-contact-rail :is(button,a) {
+  position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  width:var(--rail-width);height:48px;min-height:0;margin:0;padding:0;
+  color:#17638a;background:transparent;border:0;border-radius:12px;
+  font:600 14px/1.15 Arial,sans-serif;text-decoration:none;letter-spacing:0;text-transform:none;cursor:pointer;
+}
+.horay-contact-rail svg {display:block;flex-shrink:0}
+.horay-contact-rail .horay-rail-enquiry {
+  flex-direction:column;gap:4px;height:60px;
+  background:#17638a;color:#fff;font-size:12px;
+}
+.horay-contact-rail a.horay-rail-enquiry:is(:hover,:focus,:active) {
+  color:#fff;text-decoration:none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .horay-contact-rail .horay-rail-actions a.horay-rail-enquiry:hover {box-shadow:0 5px 14px rgb(20 36 51 / 20%)}
+}
+.horay-contact-rail .horay-rail-whatsapp {color:#10774f}
+.horay-contact-rail .horay-rail-toggle {
+  height:29px;border-top:1px solid #e1eaf0;border-radius:0;color:#627782;
+}
+.horay-contact-rail .horay-rail-toggle svg:not(.rail-arrow) {display:none}
+.horay-contact-rail :is(a,button):focus-visible {outline:2px solid #125779;outline-offset:2px}
+.horay-contact-rail .horay-rail-email-tooltip {display:none}
+@media (min-width:1280px) and (min-height:451px) {
+  .horay-contact-rail:has(.horay-rail-actions[hidden]) {
+    right:0;padding:0;border-radius:14px 0 0 14px;
+  }
+  .horay-contact-rail .horay-rail-toggle[aria-expanded=false] {
+    width:36px;height:46px;border:0;border-radius:14px 0 0 14px;
+  }
+  .horay-rail-toggle[aria-expanded=false] .rail-arrow {transform:rotate(180deg)}
+  .horay-contact-rail :is(.horay-rail-email, .horay-rail-whatsapp):hover {background:#edf6fc}
+
+  /* Keep the desktop chevron quiet when a click leaves focus on the toggle. */
+  .horay-contact-rail button.horay-rail-toggle[aria-expanded] {
+    color:#506f80;background:transparent;box-shadow:none;
+  }
+  .horay-contact-rail button.horay-rail-toggle[aria-expanded=true] {
+    border:0;border-radius:12px;
+  }
+  .horay-contact-rail .horay-rail-toggle[aria-expanded=true]::before {
+    content:"";position:absolute;top:0;width:72%;height:1px;background:#e1eaf0;
+  }
+  .horay-contact-rail .horay-rail-toggle[aria-expanded=true] .rail-arrow {
+    box-sizing:border-box;width:min(32px,100%);height:22px;padding:2px;
+    border-radius:12px;stroke-width:2;
+  }
+  .horay-contact-rail button.horay-rail-toggle[aria-expanded]:is(:hover,:focus-visible) {
+    color:#125e82;box-shadow:none;transform:none;
+  }
+  .horay-contact-rail .horay-rail-toggle:is(:hover,:focus-visible) .rail-arrow {
+    background:#e5f3fa;
+  }
+  .horay-contact-rail button.horay-rail-toggle[aria-expanded=false]:is(:hover,:focus-visible) {
+    background:#e5f3fa;
+  }
+  .horay-contact-rail .horay-rail-email-tooltip,
+  .horay-rail-actions > :is(.horay-rail-enquiry,.horay-rail-whatsapp)::after {
+    position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);
+    padding:9px 13px;border-radius:8px;background:#152f42;color:#fff;
+    font:600 13px/1.2 Arial,sans-serif;white-space:nowrap;pointer-events:none;
+  }
+  .horay-rail-actions > :is(.horay-rail-enquiry,.horay-rail-whatsapp):is(:hover,:focus-visible)::after {
+    content:attr(aria-label);
+  }
+  .horay-rail-email:is(:hover,:focus-visible) .horay-rail-email-tooltip {display:block}
+}
+@media (min-width:1280px) and (max-width:1359px) and (min-height:451px) {
+  .horay-contact-rail {
+    --rail-width:clamp(32px,50vw - 609px,52px);
+    padding:4px 2px 2px;right:2px;border-radius:14px;
+  }
+  .horay-contact-rail .horay-rail-enquiry {border-radius:10px;font-size:clamp(10px,50vw - 633px,12px)}
+}
+@media (max-width:1279px), (max-height:450px) {
+  .horay-contact-rail {
+    top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));right:12px;transform:none;
+    justify-items:end;gap:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:none;
+  }
+  .horay-contact-rail .horay-rail-toggle {
+    width:48px;height:48px;border:0;border-radius:50%;color:#fff;background:#17638a;
+    box-shadow:0 4px 16px #092e4840;pointer-events:auto;
+  }
+  .horay-contact-rail .horay-rail-toggle .rail-arrow {display:none}
+  .horay-contact-rail .horay-rail-toggle[aria-expanded=false] .rail-chat,
+  .horay-contact-rail .horay-rail-toggle[aria-expanded=true] .rail-close {display:block}
+  .horay-rail-actions {
+    gap:5px;padding:7px;margin-bottom:9px;box-sizing:border-box;pointer-events:auto;
+    max-height:calc(100dvh - 148px - env(safe-area-inset-bottom,0px));overflow:auto;
+    background:#fff;border:1px solid #dde7ed;border-radius:17px;
+    box-shadow:0 6px 24px #193d561c,0 1px 5px #193d560c;
+  }
+  .horay-contact-rail .horay-rail-label {display:inline}
+  .horay-contact-rail .horay-rail-actions :is(a,button) {
+    width:148px;height:44px;flex-direction:row;justify-content:flex-start;gap:10px;
+    padding:0 11px;border-radius:10px;font-size:14px;
+  }
+  .horay-contact-rail .horay-rail-actions svg {width:20px;height:20px}
+  .horay-contact-rail .horay-rail-actions .horay-rail-whatsapp {padding-left:10px;gap:8px;background:#ebf8f2}
+  .horay-contact-rail .horay-rail-actions .horay-rail-whatsapp:hover {color:#0d6945}
+  .horay-contact-rail .horay-rail-whatsapp svg {width:23px;height:23px}
+  .horay-contact-rail .horay-rail-email {background:#eaf5fb}
+}
+@media (min-width:768px) and (max-width:1279px) {
+  .horay-contact-rail {right:6px}
+}
+.horay-contact-dialog form label{display:grid;gap:5px;margin-bottom:9px}
 
 .horay-oem{width:min(1160px,calc(100% - 44px));margin:0 auto;padding:32px 0 54px;color:#142433}
 .horay-oem :is(h1,h2,h3){color:#142433;line-height:1.16;margin:0 0 14px}
@@ -222,7 +321,6 @@ form[data-horay-form=enquiries] .horay-attachments .horay-drop:is(:hover,:focus-
 .horay-about-grid article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .horay-about-grid article a{color:#125674;font-weight:700}
 .horay-about-project{background:#e7f5fd}
-#about-enquiry input:not([type=hidden]),#about-enquiry textarea,#about-enquiry select{background:#fff;color:#142433;border-color:#a9c7db}
 @media(max-width:860px){.horay-about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.horay-about-intro{grid-template-columns:1fr}.horay-about-project img{order:2}}
 @media(max-width:390px){.horay-about-grid{grid-template-columns:1fr}}
@@ -261,8 +359,7 @@ form[data-horay-form=enquiries] .horay-attachments .horay-drop:is(:hover,:focus-
 .horay-news-popular li{padding:10px 0;border-top:1px solid #cee4f0}
 .horay-news-pagination{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:23px 0 30px}
 .horay-news-pagination a{display:inline-block;padding:6px 10px;border:1px solid #cee4f0;background:#fff;border-radius:6px}
-.horay-news-pagination [aria-current=page]{background:#17638a;color:#fff}
-#news-enquiry :is(input,textarea,select){background:#fff;color:#142433;border-color:#a9c7db}
+.horay-news-pagination a[aria-current=page]{background:#17638a;color:#fff}
 @media(max-width:920px){.horay-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.horay-news-layout{grid-template-columns:1fr}.horay-news-popular{margin-bottom:22px}}
 @media(max-width:460px){.horay-news-grid{grid-template-columns:1fr}}
@@ -319,11 +416,25 @@ body :is(h1,h2,h3,h4,h5,h6,p,li,a,label,dt,dd,figcaption,button,input,textarea,s
  font-family:var(--horay-site-font)!important;
 }
 
-.horay-back-to-top{position:fixed;right:14px;bottom:20px;z-index:998;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #a9c7db;border-radius:50%;background:#17638a;color:#fff;font-size:24px;line-height:1;box-shadow:0 4px 12px #14243329;cursor:pointer}
-.horay-back-to-top[hidden]{display:none!important}
-.horay-back-to-top:hover{background:#114b6a}
+body > button.horay-back-to-top[type="button"] {
+  position:fixed;right:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:998;
+  box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:1px solid #d5e4ee;border-radius:13px;background:#fff;color:#17638a;cursor:pointer;
+}
+body > button.horay-back-to-top[type="button"][hidden]{display:none!important}
+body > button.horay-back-to-top[type="button"]:not([hidden]){box-shadow:0 4px 16px #193d5621,0 1px 4px #193d560c}
+body > button.horay-back-to-top[type="button"]:focus-visible{outline:2px solid #17638a;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  body > button.horay-back-to-top[type="button"]:hover{border-color:#17638a;background:#17638a;color:#fff}
+}
+@media(min-width:768px) and (max-width:1359px) and (min-height:451px){
+  body > button.horay-back-to-top[type="button"]{right:8px}
+}
+@media(min-width:1360px) and (min-height:451px){
+  body > button.horay-back-to-top[type="button"]{right:clamp(17px,50% - 658px,29px)}
+}
 body:has(.horay-back-to-top) .ast-scroll-top-icon,body:has(.horay-back-to-top) #ast-scroll-top{display:none!important}
-@media(max-width:600px){.horay-back-to-top{right:5px;bottom:11px}}
+
 
 .cycling-showcase-photo{overflow:hidden}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -428,7 +539,7 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .site-main:has(>.horay-products-hero){padding-top:0!important}
 .horay-inner body:has(.horay-oem,.horay-about-body,.horay-contact-body),
 .horay-inner .site-content:has(.horay-oem,.horay-about-body,.horay-contact-body),
-.horay-oem-hero,.horay-oem #oem-enquiry,.horay-about-body #about-enquiry{background:#fff}
+.horay-oem-hero,.horay-oem #oem-enquiry{background:#fff}
 .horay-contact-body{width:min(1160px,calc(100% - 44px));margin:auto;padding:0 0 32px}
 .horay-contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start;gap:clamp(18px,4vw,46px);padding:clamp(18px,3vw,34px);margin-bottom:22px;background:#fff;border:1px solid #cee4f0;border-radius:16px}
 .horay-contact-intro h2{margin:0 0 12px;color:#142433;font-size:clamp(26px,3.5vw,38px);line-height:1.15}
@@ -463,8 +574,6 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 .horay-blog-actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:27px}
 
 
-#news-enquiry>h2{line-height:1.2;margin:0 0 12px}
-#news-enquiry>p{line-height:1.55;margin:0 0 22px}
 
 
 .horay-blog-article .horay-blog-layout{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
@@ -485,7 +594,7 @@ body:has(#product-categories) .site-content, .horay-inner body:has(.horay-news){
 /* White canvas for News listing and article pages. */
 .horay-inner body:has(.horay-news),
 .horay-inner .site-content:has(.horay-news),
-.horay-news,.horay-news-intro,.horay-blog-checklist,#news-enquiry{background-color:#fff}
+.horay-news,.horay-news-intro,.horay-blog-checklist{background-color:#fff}
 
 
 /* One FAQ layout for the standalone page and the homepage. */

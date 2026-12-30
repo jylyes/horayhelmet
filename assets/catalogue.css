@@ -1,6 +1,5 @@
 [hidden]{display:none!important}
 .horay-model .horay-model-photo img,.cycling-card>img[src*="/assets/media/"]{object-fit:contain;background:#fff}
-.catalogue-filters button{cursor:pointer;font:inherit;background:#fff;border:1px solid #bfdae9;padding:.55em .8em;border-radius:6px;color:#125775}
 
 .catalogue-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .horay-model-detail,.horay-model-detail>div{min-width:0}
@@ -139,77 +138,19 @@
   }
 }
 
-.catalogue-related .horay-model-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
-  grid-auto-rows: auto;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.catalogue-related .horay-model {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  align-items: center;
-}
-
-.catalogue-related .horay-model > div {
-  align-self: stretch;
-  padding: 10px 12px 10px 4px;
-}
-
-.catalogue-related .horay-model > .horay-model-photo {
-  background: #fff;
-  margin-inline: 6px;
-}
-
-.catalogue-related .horay-model .horay-model-photo img {
-  aspect-ratio: 1;
-}
-
-.catalogue-related .horay-model :is(.horay-model-id, h3, p) {
-  margin-block: 0 4px;
-}
-
-.catalogue-related .horay-model > div > h3 {
-  min-height: 0;
-  font-size: 16px;
-}
-
-.catalogue-related .horay-model p {
-  font-size: 13px;
-  line-height: 1.35;
-}
-
-.catalogue-related .catalogue-actions {
-  gap: 5px;
-}
-
-.catalogue-related .catalogue-actions > a {
-  padding: 5px 8px;
-  font-size: 13px;
-}
-
-.catalogue-related .horay-model > div > .catalogue-actions {
-  margin-top: auto;
-  padding-top: 6px;
-}
-
 .catalogue-summary-specs .catalogue-spec-scroll th,
 .catalogue-summary-specs .catalogue-spec-scroll td {
   padding: 5px 10px;
   font-size: 14px;
 }
 
-/* Keep empty columns when a category or filter has only a few models. */
-.horay-model-grid:not(.catalogue-related .horay-model-grid) {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+/* Preserve the slot width of a single model in a filtered or related grid. */
+.horay-catalog .horay-model-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+@media (max-width: 1024px) {
+  .horay-catalog .horay-model-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-
-.horay-model-grid:not(.catalogue-related .horay-model-grid) > .horay-model {
-  box-sizing: border-box;
-  justify-self: start;
-  width: 100%;
-  max-width: 320px;
+@media (max-width: 680px) {
+  .horay-catalog .horay-model-grid { grid-template-columns: minmax(0,1fr); }
 }
 
 .catalogue-model-visual > .catalogue-model-panel {
@@ -364,23 +305,47 @@ body :is(a[href], button:not(:disabled), input[type="submit"]:not(:disabled), .c
   }
 }
 
+.catalogue-model-summary > .catalogue-actions {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr 1.18fr;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
 .catalogue-model-summary > .catalogue-actions > a {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 8px 13px;
-  border: 1px solid #17638a;
+  gap: 7px;
+  min-height: 46px;
+  padding: 9px 10px;
   border-radius: 6px;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
 }
 
-.catalogue-model-summary > .catalogue-actions > a:not(.horay-quote) {
-  background-color: #fff;
-  color: #125674;
+.catalogue-model-summary .catalogue-email {
+  background: #eaf5fb;
+  color: #125779 !important;
+  border: 1px solid #b4d5e6;
+}
+
+.catalogue-model-summary .catalogue-whatsapp {
+  background: #10774f;
+  color: #fff !important;
+}
+
+@media (max-width: 1040px) {
+  .catalogue-model-summary > .catalogue-actions {
+    grid-template-columns: 1fr 1.14fr;
+  }
+
+  .catalogue-model-summary > .catalogue-actions > .horay-quote {
+    grid-column: 1 / -1;
+  }
 }
 
 .horay-model .catalogue-actions {
@@ -401,16 +366,6 @@ body :is(a[href], button:not(:disabled), input[type="submit"]:not(:disabled), .c
   overflow-wrap: anywhere;
 }
 
-.catalogue-related .horay-model .catalogue-actions {
-  gap: 5px;
-}
-
-.catalogue-related .horay-model .catalogue-actions > a {
-  padding-inline: 7px;
-  font-size: 13px;
-}
-
-.catalogue-filters button[aria-pressed=true],
 .horay-catalog-nav > a[aria-current="page"] {
   background-color: #e1f3fc;
   border-color: #cee4f0;
@@ -460,12 +415,545 @@ img[src$="/media/cycling-showcase-5807900-horay.webp"] {
   min-width: 0;
 }
 
-.catalogue-comparison > h2 {
-  margin: 0 0 18px;
-  line-height: 1.25;
+/* Keep the table's minimum width inside its own scroller on tablets. */
+.site-main:has(> .horay-catalog) {
+  min-width: 0;
 }
-@media(max-width:767px){
- body .horay-contact-rail{top:auto!important;bottom:76px!important;transform:none!important}
- body .horay-contact-rail .horay-rail-actions[hidden]{display:none!important}
- body .horay-contact-rail .horay-rail-toggle[aria-expanded=false]{width:26px!important;min-width:0!important;padding:0!important}
+
+.catalogue-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 24px;
+}
+
+.catalogue-heading h2,
+.catalogue-comparison > h2 {
+  color: #112d40;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  text-align: left;
+  margin: 0;
+}
+
+.catalogue-heading a,
+.catalogue-comparison th a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #126585;
+}
+
+.catalogue-heading a {
+  margin-left: auto;
+  min-height: 44px;
+}
+
+.catalogue-heading a:hover, .catalogue-comparison th a:hover {
+  text-decoration: underline;
+}
+
+#catalogue-result {
+  padding: 6px 12px;
+  margin: 0;
+  font: bold 14px/1.25 var(--horay-site-font);
+  background: #ecf5fa;
+  color: #215f7e;
+  border-radius: 20px;
+}
+
+.catalogue-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.catalogue-filters :is(select,input,button),
+.compare-jump button,
+.model-no-results button {
+  font: 600 15px/1.3 var(--horay-site-font);
+  border: 1px solid #c9e0ed;
+  border-radius: 9px;
+  color: #155879;
+  background-color: #fff;
+  text-transform: none;
+  padding: 10px 14px;
+  min-height: 46px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.catalogue-filters select {
+  background-color: #f1f9fd;
+  width: auto;
+  max-width: min(310px,100%);
+  cursor: pointer;
+  padding-right: 24px;
+}
+
+.model-search {
+  position: relative;
+  margin: 0;
+  flex: 0 1 300px;
+}
+
+.model-search svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 14px;
+  color: #3e5b70;
+  pointer-events: none;
+}
+
+.model-search input[type=search] {
+  padding-left: 42px;
+  width: 100%;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.model-search input::placeholder { color: #536d80; }
+.catalogue-filters button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.model-no-results {
+  padding: 22px;
+  border-radius: 12px;
+  background: #edf7fc;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.horay-catalog :is(.catalogue-filters,.compare-jump,.model-no-results) button:hover {
+  color: #104d70;
+  background: #edf7fc;
+  border-color: #8fc7e1;
+}
+
+.horay-catalog :is(.catalogue-filters,.compare-jump) button[aria-pressed=true] {
+  background: #155d81;
+  border-color: #155d81;
+  color: #fff;
+}
+
+.horay-catalog :is(.catalogue-filters,.compare-jump,.model-no-results) :focus-visible,
+.horay-model .model-color-strip a:focus-visible {
+  outline: 2px solid #15658b;
+  outline-offset: 2px;
+}
+
+.compare-jump, .catalogue-comparison .spec-short { display: none; }
+
+@media (max-width: 900px) {
+  .catalogue-filters {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  }
+  .catalogue-filters select, .catalogue-filters button {
+    width: 100%;
+    max-width: none;
+    font-size: 14px;
+  }
+  .model-search {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 680px) {
+  .catalogue-heading h2 { width: 100%; }
+  .catalogue-heading { margin-bottom: 12px; }
+  .catalogue-filters { grid-template-columns: minmax(0,1fr); }
+  .catalogue-filters select { font-size: 16px; }
+}
+
+.horay-catalog .horay-model-grid > .horay-model {
+  position: relative;
+  border-radius: 16px;
+  border-color: #d5e5f1;
+}
+
+.horay-catalog .horay-model-grid .horay-model-photo {
+  background: linear-gradient(135deg,#f6fafc,#e6f1f7);
+}
+
+.horay-catalog .horay-model-grid .horay-model-photo img {
+  box-sizing: border-box;
+  aspect-ratio: 1.26;
+  padding: 20px 12px 9px;
+  mix-blend-mode: multiply;
+}
+
+.horay-catalog .horay-model-grid .horay-model-id {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  border: 1px solid #d6e9f3;
+  border-radius: 6px;
+  line-height: 1.2;
+  padding: 4px 9px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.horay-catalog .horay-model-grid h3 {
+  color: #142f43;
+  font-size: 21px;
+  letter-spacing: -.02em;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.catalogue-facts {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: #3e5b70;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.catalogue-facts li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.catalogue-facts svg {
+  flex: none;
+  color: #166d94;
+}
+
+.horay-catalog .horay-model-grid .catalogue-actions {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.32fr);
+  gap: 7px;
+  padding-top: 16px;
+}
+
+.horay-catalog .horay-model-grid .catalogue-actions a {
+  padding-inline: 3px;
+  font-weight: 700;
+  border-radius: 8px;
+  overflow-wrap: normal;
+  text-transform: none;
+}
+
+.horay-catalog .horay-model-grid .catalogue-actions a:first-child {
+  color: #135e83 !important;
+  background: #edf6fb;
+  border: 1px solid #c3e1f1;
+}
+
+.horay-catalog .horay-model-grid .catalogue-actions a:first-child:hover {
+  background: #d5edf9;
+  border-color: #8fc7e1;
+}
+
+.model-studio-badge {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border-radius: 6px;
+  color: #105675;
+  background: #d9eff9;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  font: 700 14px/1.2 var(--horay-site-font);
+}
+
+.model-color-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #3e5b70;
+  font-size: 13px;
+}
+
+.model-color-strip span { margin-left: auto; }
+
+.horay-model .model-color-strip a {
+  display: grid;
+  place-items: center;
+  width: min(16%,36px);
+  aspect-ratio: 1;
+  border: 1px solid #c9e0ed;
+  background: #fff;
+  padding: 2px;
+  overflow: hidden;
+  color: #135e83 !important;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.horay-model .model-color-strip a.more-colors { background: #edf6fb; }
+.horay-model .model-color-strip a:hover { border-color: #17638a; box-shadow: 0 0 0 1px #17638a; }
+.horay-model .model-color-strip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.horay-model .model-color-strip + .catalogue-actions { margin-top: 0; }
+.catalogue-related { margin-top: 32px; }
+.catalogue-related .horay-model-grid .horay-model-photo img { aspect-ratio: 1.65; padding-block: 14px; }
+
+@media (min-width: 1025px) and (max-width: 1180px), (max-width: 360px) {
+  .horay-model > div { padding: 12px; }
+  .horay-catalog .horay-model-grid .catalogue-actions a { font-size: 12px; }
+  .horay-catalog .horay-model-grid h3 { font-size: 18px; }
+  .catalogue-facts { font-size: 14px; }
+  .model-color-strip { font-size: 12px; gap: 4px; }
+}
+
+.catalogue-comparison .catalogue-spec-scroll {
+  margin-top: 24px;
+  border-radius: 12px;
+}
+
+.catalogue-comparison table {
+  color: #24475c;
+  font: 16px/1.4 var(--horay-site-font);
+  min-width: 1120px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.catalogue-comparison :is(th,td) {
+  padding: 9px 12px;
+  vertical-align: middle;
+  background: inherit;
+  border: none;
+  border-bottom: 1px solid #d7e7f1;
+}
+
+.catalogue-comparison tr {
+  background: white;
+}
+
+.catalogue-comparison thead tr {
+  background: #165a79;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.catalogue-comparison thead th {
+  padding-block: 18px;
+}
+
+.catalogue-comparison tbody tr:nth-child(even of :not([hidden])) {
+  background: #f1f8fc;
+}
+
+.catalogue-comparison th:first-child {
+  padding-left: 18px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.catalogue-comparison :is(th,td):nth-child(5) {
+  border-left: 1px solid #d7e7f1;
+  padding-left: 19px;
+}
+
+.catalogue-comparison tbody td:nth-child(3) {
+  color: #153e59;
+  font-weight: 700;
+}
+
+.catalogue-comparison th a {
+  display: flex;
+  gap: 13px;
+  white-space: nowrap;
+}
+
+.catalogue-comparison th img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.catalogue-comparison .catalogue-pending {
+  font-size: 14px;
+  color: #567186;
+}
+
+/* On phones keep the original controls in their DOM containers for the 3D view. */
+@media (max-width: 680px) {
+  /* Leave space for the mobile contact button beside the last column. */
+  .horay-catalog .catalogue-comparison { margin-inline: -14px 24px; }
+  .catalogue-comparison .spec-short { display: inline; }
+  .catalogue-comparison .spec-long { display: none; }
+  .compare-jump { display: block; margin-top: 16px; }
+  .compare-jump > div {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    border: 1px solid #c9e0ed;
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .compare-jump button {
+    border: 0;
+    padding: 8px 1px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  .compare-jump p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #3e5b70;
+    font-size: 14px;
+    margin: 10px 0;
+  }
+
+  .catalogue-comparison .catalogue-spec-scroll {
+    margin-top: 0;
+    container-type: inline-size;
+  }
+
+  /* Leave room for two specifications beside the pinned model. */
+  .catalogue-comparison table {
+    --pinned: clamp(86px,25vw,105px);
+    --pair: calc(100cqi - var(--pinned));
+    table-layout: fixed;
+    min-width: 0;
+    width: calc(var(--pinned) + 3.7 * var(--pair));
+    max-width: none;
+  }
+
+  .catalogue-comparison thead th {
+    width: calc(.5 * var(--pair));
+    white-space: normal;
+    padding-block: 12px;
+  }
+
+  .catalogue-comparison thead th:first-child { width: var(--pinned); }
+  .catalogue-comparison thead th:nth-child(4) { width: calc(.7 * var(--pair)); }
+  .catalogue-comparison :is(th,td):nth-child(5) { width: calc(.6 * var(--pair)); padding-left: 8px; }
+  .catalogue-comparison thead th:nth-child(6) { width: calc(.4 * var(--pair)); }
+  .catalogue-comparison :is(th,td) {
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    font-size: clamp(12px,3.55vw,14px);
+    padding-inline: 6px;
+  }
+
+  .catalogue-comparison th:first-child {
+    padding-left: 6px;
+    box-shadow: 1px 0 #d7e7f1;
+  }
+
+  .catalogue-comparison th a { gap: 4px; font-size: clamp(12px,3.35vw,13px); }
+  .catalogue-comparison th img {
+    width: clamp(20px,7vw,30px);
+    height: clamp(20px,7vw,30px);
+  }
+
+  .catalogue-comparison .catalogue-pending { font-size: clamp(12px,3.55vw,14px); }
+
+  .horay-catalog:has(> .horay-model-detail) {
+    padding-top: 15px;
+  }
+
+  .horay-catalog:has(> .horay-model-detail) .horay-catalog-nav {
+    margin-bottom: 10px;
+  }
+
+  .horay-model-detail:has(.catalogue-model-summary) {
+    gap: 12px;
+  }
+
+  .catalogue-model-visual,
+  .catalogue-model-summary {
+    display: contents;
+  }
+
+  .catalogue-model-summary .horay-model-id {
+    display: none;
+  }
+
+  .horay-model-detail .catalogue-model-summary h1 {
+    order: -3;
+    color: #142b3e;
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1.12;
+    letter-spacing: -.6px;
+    margin: 0;
+  }
+
+  .catalogue-gallery {
+    order: -2;
+    min-width: 0;
+  }
+
+  .catalogue-gallery .catalogue-main-photo,
+  .horay-model-detail .catalogue-gallery .hh-stage {
+    max-height: 239px;
+  }
+
+  .catalogue-swatches {
+    margin-top: 5px;
+  }
+
+  .catalogue-swatches:has(button:nth-child(6)) {
+    gap: 5px;
+  }
+
+  .catalogue-swatches:has(button:nth-child(6)) button {
+    width: clamp(44px, calc((100% - 30px) / 7), 60px);
+  }
+
+  .catalogue-model-summary > .catalogue-actions {
+    order: -1;
+    margin-bottom: 5px;
+    width: calc(100% - 56px);
+    gap: 8px;
+  }
+
+  .catalogue-model-summary > p {
+    margin: 0;
+  }
+
+  .catalogue-model-visual > .catalogue-model-panel {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .catalogue-summary-specs {
+    order: 2;
+  }
+}
+
+#products-customization > .horay-product-feature:first-child,
+.catalogue-model-information > .catalogue-model-panel {
+  background-color: #edf7fc;
 }

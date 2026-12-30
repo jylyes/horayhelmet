@@ -22,9 +22,5 @@
   message.style.resize = 'vertical';
   form.style.scrollMarginTop = 'max(102px, calc(var(--catalogue-header-height, 72px) + 22px))';
   window.addEventListener('load',()=>form.scrollIntoView({block:'start',behavior:'instant'}),{once:true});
-  document.querySelector('.horay-rail-enquiry')?.addEventListener('click',()=>{
-    const clone = document.querySelector('dialog.horay-contact-dialog textarea');
-    if (clone && !clone.value) clone.value = message.value;
-  });
   try { sessionStorage.removeItem(key); } catch {}
 })();

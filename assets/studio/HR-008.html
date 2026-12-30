@@ -16,7 +16,6 @@ main{align-items:stretch;min-height:calc(100svh - var(--bar))}
 .stage-top{position:absolute;z-index:3;top:36px;left:var(--pad);right:var(--pad);pointer-events:none}
 .stage-top button,.modes{pointer-events:auto}.product-title{width:max-content}
 .product-type,.eyebrow{font-size:10px;line-height:1.5;color:#626b74;font-weight:700;letter-spacing:1.75px;text-transform:uppercase;gap:8px}
-.product-type:before{content:"";display:block;height:2px;width:20px;background:var(--red)}
 h1{font:italic 1000 52px/.99 Arial,sans-serif;letter-spacing:-2.3px;-webkit-text-stroke:1.4px;margin:7px 0 11px -2px}
 .spec{color:#5e6771;font-size:13px;font-weight:500;gap:11px}.spec i{width:3px;height:3px;background:#939ba1;border-radius:50%}
 .modes{position:absolute;left:50%;top:-3px;transform:translateX(-50%);background:#e5e9ecdf;padding:4px;border-radius:30px;gap:2px;white-space:nowrap}
@@ -92,7 +91,6 @@ dl{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}dt{c
 #modalMsg{font-size:12px;text-align:center;line-height:1.5;color:#495564}#modalMsg:not(:empty),textarea{margin-top:12px}
 #toast{position:fixed;opacity:0;left:50%;bottom:26px;transform:translate(-50%,10px);background:#191f25;color:white;font-size:13px;border-radius:13px;padding:13px 22px;z-index:150;transition:.2s;pointer-events:none;max-width:90%;width:max-content}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-html[lang=zh] h2,html[lang=zh] h3{letter-spacing:0}
 .zone-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .zone-colors label{display:flex;align-items:center;position:relative;gap:10px;padding:9px 12px;border:1px solid #dce0e4;border-radius:10px;cursor:pointer}
 .zone-colors label:hover{border-color:#777e85;background:#fafbfc}
@@ -138,7 +136,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(358px,36%,430px);min
 .stage-top{top:20px}
 h1{font:600 26px/1.1 Arial,sans-serif;color:#142433;letter-spacing:-.5px;-webkit-text-stroke:0;margin:5px 0}
 .product-type{font-size:10px;letter-spacing:.9px;color:var(--blue)}
-.product-type:before{width:14px}
 .spec{color:var(--muted);font-size:12px}
 .modes{left:auto;right:50px;transform:none;top:0;border-radius:9px;background:#e2eef6;padding:3px}
 .modes button{height:34px;border-radius:6px;padding:0 12px;color:#3b576a}
@@ -252,7 +249,7 @@ main[aria-busy] aside{opacity:.56}
  .studio-title{gap:6px}
  .studio-actions{gap:3px;margin:0;grid-column:2;grid-row:1}
  .studio-actions button,.studio-actions #save{height:34px;padding:0 6px;font-size:12px;gap:4px}
- .studio-actions #collapse span,#lang svg,.product-type{display:none}
+ .studio-actions #collapse span,.product-type{display:none}
  .studio-models{grid-row:2;grid-column:1/-1}
  .studio-models button{flex:1;min-height:32px}
  .stage-top{top:13px}.stage-top h1{margin:0 0 4px;font-size:21px}
@@ -316,7 +313,6 @@ main[aria-busy] aside{opacity:.56}
 <div class="studio-title"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><h2 data-i="studio"></h2></div>
 <div role="group" class="studio-models" data-tip="models"><button type="button" data-sku="HR-008" aria-pressed="true">HR-008</button><button type="button" data-sku="HR-012" aria-pressed="false">HR-012</button></div>
 <div class="studio-actions">
-<button type="button" id="lang"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>中文</span></button>
 <button type="button" id="save" data-tip="save"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span data-i="save"></span></button>
 <button type="button" id="collapse" data-tip="collapse"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span data-i="collapse"></span></button>
 </div></div>

@@ -1,0 +1,375 @@
+/* Sample room and product range */
+.horay-about-ranges h2, .horay-oem-process h2, .horay-about-project h2 {
+  margin: 0 0 26px;
+  color: #132e44;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.horay-about-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+.horay-about-grid article {
+  background: linear-gradient(150deg, #f6fbfe, #e3f0f7);
+}
+.horay-about-grid article img {
+  aspect-ratio: 1.15;
+  padding: 4px;
+  mix-blend-mode: multiply;
+}
+.horay-about-grid article > div {
+  padding: 18px 17px;
+  background: #fff;
+}
+.horay-about-grid h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  min-height: 2.5em;
+  line-height: 1.25;
+}
+.horay-about-grid article p {
+  margin: 0 0 19px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.horay-about-grid article > div > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  align-self: stretch;
+  padding-top: 16px;
+  color: #126185;
+  border-top: 1px solid #dcebf3;
+  font-size: 15px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.horay-about-grid article a::after, .horay-news-card > div > a::after {
+  content: "\2192";
+  font: 23px/1 Arial,sans-serif;
+}
+.horay-about-grid a:hover {text-decoration: underline}
+.horay-about-intro.horay-about-project {
+  grid-template-columns: minmax(0, 510fr) minmax(0, 604fr);
+  gap: clamp(24px, 4vw, 46px);
+  padding: 0;
+  border: 0;
+}
+.horay-about-project .horay-sample-photo {
+  position: relative;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.horay-about-project .horay-sample-photo img {
+  height: auto;
+  aspect-ratio: 5 / 4;
+  border-radius: 0;
+}
+.horay-sample-photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 14px;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 70px 21px 18px;
+  color: #fff;
+  background: linear-gradient(transparent, #0c2539ed);
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.horay-sample-photo figcaption span {font-size: 14px; font-weight: 400}
+.horay-about-project h2 {margin-bottom: 17px}
+.horay-about-project p {font-size: 17px}
+.horay-about-project ul {
+  margin: 22px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.horay-about-project li {
+  position: relative;
+  padding-left: 32px;
+  margin: 10px 0;
+  color: #253d50;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.horay-about-project li::before {
+  content: "";
+  position: absolute;
+  top: .45em;
+  left: 4px;
+  width: 13px;
+  height: 7px;
+  border: solid #11698d;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.horay-about-project a.horay-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 13px 23px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* Order stages */
+.horay-order-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.horay-order-stage {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #c8e1f0;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px #132e4409;
+}
+.horay-order-stage h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 20px 22px;
+  background: #176185;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.horay-order-stage svg {flex: none; color: #d7f4ff}
+.horay-order-stage:nth-child(2) h3 {background: #144e70}
+.horay-order-stage:nth-child(3) h3 {background: #10394f}
+.horay-oem-process .horay-order-stage ol {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  list-style: none;
+  padding: 24px 20px 1px;
+}
+.horay-order-stage li {
+  position: relative;
+  padding: 4px 0 42px 51px;
+  border: none;
+  border-radius: 0;
+}
+.horay-order-stage h4 {
+  margin: 0 0 6px;
+  color: #132e44;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.horay-order-stage p {margin: 0; font-size: 16px; line-height: 1.5}
+.horay-order-stage li::before {
+  content: counter(list-item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-content: center;
+  width: 35px;
+  height: 35px;
+  color: #125779;
+  background: #e6f4fc;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.horay-order-stage li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 37px;
+  bottom: 4px;
+  border-left: 1px solid #b1d7eb;
+}
+
+/* Enquiry acknowledgement */
+.horay-enquiry-thanks {
+  display: grid;
+  place-items: center;
+  padding: 42px 20px;
+  min-height: 414px;
+  background: #eff8fc;
+  text-align: center;
+}
+.horay-enquiry-thanks > div {
+  max-width: 100%;
+  min-width: 0;
+  padding: 31px clamp(18px, 4vw, 56px);
+  border-radius: 16px;
+  border: 1px solid #dfebf3;
+  background: white;
+}
+.horay-enquiry-thanks > div > svg {
+  display: block;
+  box-sizing: content-box;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  padding: 11px;
+  color: #138164;
+  background: #e3f6ee;
+  stroke-width: 2.2;
+}
+.horay-enquiry-thanks h1 {
+  margin: 0;
+  color: #142d41;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.horay-enquiry-thanks p {
+  max-width: 470px;
+  margin: 7px auto 21px;
+  color: #475f71;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.horay-thanks-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.horay-thanks-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 11px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-decoration: none;
+  border-radius: 8px;
+  color: #145e81;
+  border: 1px solid #abc6d6;
+}
+.horay-thanks-links a.horay-quote {border-color: transparent; color: white}
+.horay-thanks-links a:last-child:hover {background: #eef8ff}
+
+@media (max-width: 1099px) {
+  .horay-about-grid {grid-template-columns: repeat(6,minmax(0,1fr))}
+  .horay-about-grid article {grid-column: span 2}
+  .horay-about-grid article:nth-child(4) {grid-column: 2 / span 2}
+  .horay-order-stage h3 {padding: 18px 12px; gap: 9px; font-size: 18px}
+  .horay-oem-process .horay-order-stage ol {padding: 18px 13px 0}
+  .horay-order-stage li {padding: 4px 0 30px 42px}
+}
+@media (max-width: 860px) {
+  .horay-order-stages {grid-template-columns: minmax(0, 1fr)}
+  .horay-order-stage h3 {padding: 16px 18px; font-size: 20px}
+  .horay-oem-process .horay-order-stage ol {padding: 20px 17px 0; grid-auto-rows: auto}
+  .horay-order-stage li {padding: 4px 0 25px 48px}
+  .horay-about-grid article > div {padding: 15px 12px}
+  .horay-about-grid h3 {font-size: 18px}
+  .horay-about-project .horay-sample-photo img {aspect-ratio: 4/5}
+}
+@media (max-width: 680px) {
+  .horay-about-grid {grid-template-columns: repeat(4,minmax(0,1fr))}
+  .horay-about-grid article:nth-child(4) {grid-column: span 2}
+  .horay-about-grid article:nth-child(5) {grid-column: 2 / span 2}
+  .horay-about-intro.horay-about-project {grid-template-columns: minmax(0,1fr)}
+  .horay-about-project .horay-sample-photo img {aspect-ratio: 3/2}
+  .horay-about-project .horay-sample-photo figcaption {font-size: 15px; padding: 56px 13px 14px}
+  .horay-about-project .horay-sample-photo span {font-size: 13px}
+  .horay-thanks-links a {width: 100%}
+}
+@media (max-width: 425px) {
+  .horay-about-grid {display: flex; flex-direction: column}
+  .horay-about-grid article {display: grid; grid-template-columns: 32% 1fr; align-items: stretch}
+  .horay-about-grid article img {align-self: center}
+  .horay-about-grid h3 {min-height: 0; margin-bottom: 5px; font-size: 17px}
+  .horay-about-grid article p {font-size: 14px; line-height: 1.45; margin-bottom: 9px}
+  .horay-about-grid article > div > a {padding-top: 8px; font-size: 14px}
+}
+
+/* The news listing loads this stylesheet only on phones. */
+@media (max-width: 680px) {
+  .horay-news-intro {
+    padding: 12px 0 24px;
+    border: 0;
+    border-bottom: 1px solid #d2e5ef;
+    border-radius: 0;
+  }
+  .horay-news-intro h1 {
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+    margin-bottom: 14px;
+  }
+  .horay-news-intro p {font-size: 16px; line-height: 1.5}
+  .horay-news-grid {grid-template-columns: minmax(0,1fr); gap: 18px}
+  .horay-news-card {border: none; border-radius: 0}
+  .horay-news-card > div {padding: 13px 0 6px}
+  .horay-news-card h2 {font-size: 21px; font-weight: 700; letter-spacing: -.025em}
+  .horay-news-card p {font-size: 16px; line-height: 1.45; margin: 0 0 15px}
+  .horay-news-card > div > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 700;
+    min-height: 42px;
+    text-decoration: none;
+  }
+  .horay-news-card:not(:first-child) img {aspect-ratio: 2.4; border-radius: 10px}
+  .horay-news-card:first-child {
+    position: relative;
+    min-height: 400px;
+    background: #0e2a3c;
+    border-radius: 13px;
+  }
+  .horay-news-card:first-child img {position: absolute; inset: 0; height: 100%; object-position: 45% center}
+  .horay-news-card:first-child > div {
+    position: relative;
+    justify-content: flex-end;
+    padding: 82px 20px 20px;
+    background: linear-gradient(0deg, #0a2333 0%, #071c2deb 16%, #071c2d90 52%, transparent 95%);
+  }
+  .horay-news-card:first-child h2 {
+    font-size: 29px;
+    letter-spacing: -.035em;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .horay-news-card:first-child p {color: white; margin-bottom: 22px}
+  .horay-news-card:first-child > div > a {
+    margin-top: 0;
+    padding: 9px 17px;
+    border-radius: 7px;
+    background: white;
+    color: #10354c;
+  }
+}
+
+
+/* Distinguish the main sections without changing image or card dimensions. */
+.horay-about-body > .horay-about-story,
+.horay-oem > .horay-oem-hero,
+.horay-oem > .horay-oem-sample {
+  background-color: #edf7fc;
+}
+
+.horay-about-body > .horay-about-ranges {
+  border-image: linear-gradient(#edf7fc 0 0) fill 0 // 17px 100vw;
+}
+.horay-oem > #helmet-production {
+  border-image: linear-gradient(#edf7fc 0 0) fill 0 // 13px 100vw 17px;
+}

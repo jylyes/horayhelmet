@@ -6,7 +6,7 @@
     if(trigger.disabled)return;
     trigger.disabled=true;
     try{
-      const {customize}=await import(new URL('inline.js?v=2.1',root));
+      const {customize}=await import(new URL('inline.js?v=2.4',root));
       document.querySelector('.hh-spin[aria-pressed="true"]')?.click();
       customize(trigger,trigger.dataset.sku,Number(trigger.dataset.color||0));
     }catch{

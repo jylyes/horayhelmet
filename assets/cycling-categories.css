@@ -19,3 +19,113 @@
 @media(max-width:850px){.cycling-grid{grid-template-columns:1fr}.cycling-card{min-height:245px}}
 @media(max-width:480px){.cycling-categories{width:calc(100% - 28px)}.cycling-card{grid-template-columns:35% minmax(0,1fr)}.cycling-card-copy{padding:14px}.cycling-grid{gap:14px}}
 
+#product-categories .range-options,
+#product-categories .range-total,
+#product-categories .cycling-card a svg { display: none; }
+
+@media (max-width: 767px) {
+  #product-categories {
+    padding-block: 29px 26px;
+    color: #132b3d;
+    font-family: Arial, sans-serif;
+  }
+  #product-categories h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 8px;
+    margin: 0;
+    color: inherit;
+    font: 700 clamp(21px, 6.67vw, 28px)/1.2 Arial, sans-serif;
+    letter-spacing: -.8px;
+  }
+  #product-categories .range-total {
+    display: block;
+    color: #176385;
+    font: bold 12px/1.4 Arial, sans-serif;
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
+  #product-categories .range-options {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    margin: 16px 0 17px;
+    border-radius: 9px;
+    background: #edf7fc;
+    color: #285570;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #product-categories .range-options svg { flex-shrink: 0; color: #166587; }
+  #product-categories .cycling-grid { gap: 12px; }
+  #product-categories .cycling-card {
+    grid-template-columns: clamp(82px, 27vw, 142px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(10px, 3.3vw, 20px);
+    padding: 10px;
+    min-height: 0;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  #product-categories .cycling-card > img {
+    width: 100%;
+    height: clamp(96px, 30vw, 140px);
+    min-height: 0;
+    padding: 5px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #fff;
+    filter: brightness(.97);
+  }
+  #product-categories .cycling-card-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0;
+    gap: 0 4px;
+  }
+  #product-categories .cycling-card h3 {
+    grid-column: 1/-1;
+    color: inherit;
+    font: bold clamp(16px, 3.2vw, 19px)/1.2 Arial, sans-serif;
+    letter-spacing: -.35px;
+    margin: 0;
+  }
+  #product-categories .cycling-card p {
+    grid-column: 1/-1;
+    color: #445c70;
+    font-size: clamp(13px, 2.4vw, 15px);
+    line-height: 1.4;
+    margin: 6px 0 8px;
+  }
+  #product-categories .cycling-card dl,
+  #product-categories .cycling-card dl div,
+  #product-categories .cycling-card dd {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    color: #536879;
+  }
+  #product-categories .cycling-card dl div:last-child,
+  #product-categories .cycling-card dt,
+  #product-categories .cycling-card dd span { display: none; }
+  #product-categories .cycling-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 700 12px/1.5 Arial, sans-serif;
+    color: #126488;
+    text-decoration: none;
+    text-transform: capitalize;
+  }
+  #product-categories .cycling-card a svg { display: block; flex: none; }
+}
+@media (max-width: 359px) {
+  #product-categories .cycling-card a svg { display: none; }
+  #product-categories .cycling-card-copy { grid-template-columns: auto auto; }
+}
+

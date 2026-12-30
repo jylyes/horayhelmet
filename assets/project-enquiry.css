@@ -1,0 +1,210 @@
+/* Project brief and the shared enquiry form. */
+.hh-project-enquiry {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  margin: 0 0 20px;
+  overflow: hidden;
+  border: 1px solid #cde2ef;
+  border-radius: 16px;
+  background: #fff;
+  scroll-margin-top: calc(var(--catalogue-header-height, 72px) + 16px);
+}
+.hh-project-intro {
+  display: flex;
+  flex-direction: column;
+  background: #edf8fc;
+  color: #142d40;
+}
+.hh-project-copy { padding: clamp(22px, 2.25vw, 32px); }
+.hh-project-label {
+  display: block;
+  font: 700 14px/1.4 Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #125c80;
+}
+.hh-project-enquiry .hh-project-copy h2 {
+  margin: 12px 0 16px;
+  font: 700 clamp(28px, 2.7vw, 34px)/1.12 Arial, sans-serif;
+  letter-spacing: -.9px;
+  color: #132d42;
+}
+.hh-project-enquiry .hh-project-copy p {
+  margin: 0 0 18px;
+  color: #39576c;
+  font: 17px/1.5 Arial, sans-serif;
+}
+.hh-project-enquiry .hh-project-copy ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hh-project-enquiry .hh-project-copy li {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  padding: 0;
+  margin: 0;
+  color: #132d42;
+  font: 17px/1.5 Arial, sans-serif;
+}
+.hh-project-copy li::before {
+  content: "";
+  width: 13px;
+  height: 7px;
+  border: solid #14668a;
+  border-width: 0 0 2px 2px;
+  transform: translate(2px, -3px) rotate(-45deg);
+  flex: none;
+}
+.hh-project-media { position: relative; flex: 1 0 190px; }
+.hh-project-enquiry .hh-project-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.hh-project-enquiry .hh-fields { row-gap: 10px; }
+.hh-oem-label { display: none; }
+.hh-brief-actions { display: contents; }
+
+/* Contact channels. */
+.horay-contact-options {
+  border: 0;
+  background: #edf8fc;
+  padding: clamp(16px, 2vw, 26px);
+}
+.horay-contact-options #contact-channels-title {
+  margin-bottom: 22px;
+  font: 700 clamp(26px, 2.4vw, 32px)/1.16 Arial, sans-serif;
+  letter-spacing: -.8px;
+}
+.horay-contact-options .horay-contact-options-grid { gap: 17px; }
+.horay-contact-options-grid article {
+  padding: clamp(16px, 1.6vw, 22px);
+  border-radius: 16px;
+}
+.horay-contact-options-grid article h3 {
+  margin: 0 0 13px;
+  color: #132d42;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 22px/1.25 Arial, sans-serif;
+  letter-spacing: -.5px;
+}
+.horay-contact-options-grid h3 svg {
+  flex: none;
+  box-sizing: border-box;
+  padding: 9px;
+  color: #14668a;
+  background: #edf8fc;
+  border-radius: 10px;
+}
+.horay-contact-options-grid .hh-whatsapp svg { color: #0f754e; background: #e6f7ee; }
+.horay-contact-options-grid article p {
+  margin: 0 0 20px;
+  color: #39576c;
+  font: 16px/1.5 Arial, sans-serif;
+}
+.horay-contact-options .horay-contact-options-grid article > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: 10px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #14668a;
+  color: #fff;
+  font: 700 16px/1.35 Arial, sans-serif;
+  text-decoration: none;
+  text-transform: none;
+}
+.horay-contact-options-grid article > a::after { content: "\2192"; font-size: 20px; line-height: 1; }
+.horay-contact-options .horay-contact-options-grid article > a:is(:hover, :focus-visible) {
+  background: #0f506f;
+  color: #fff;
+}
+.horay-contact-options .horay-contact-options-grid article.hh-whatsapp > a { background: #10764e; }
+.horay-contact-options .horay-contact-options-grid article.hh-whatsapp > a:is(:hover, :focus-visible) { background: #075b3a; }
+.horay-contact-options .horay-contact-options-grid article > a.horay-contact-test-email {
+  background: #fff;
+  border-color: #add3e5;
+  color: #125a7d;
+}
+.horay-contact-options .horay-contact-options-grid article > a.horay-contact-test-email:is(:hover, :focus-visible) {
+  background: #e7f6fd;
+  border-color: #14668a;
+  color: #104e6d;
+}
+
+@media (max-width: 900px) {
+  .hh-project-enquiry,
+  .horay-contact-options .horay-contact-options-grid { grid-template-columns: minmax(0, 1fr); }
+  .hh-project-intro { flex-direction: row; }
+  .hh-project-media { flex-basis: 32%; }
+}
+@media (max-width: 680px) {
+  .hh-project-intro { flex-direction: column; }
+  .hh-project-copy { padding: 20px 16px; }
+  .hh-project-media { flex-basis: 155px; }
+  .hh-project-enquiry .hh-project-copy :is(p, li) { font-size: 16px; }
+  .hh-project-label { font-size: 12px; }
+  .hh-oem-label { display: block; margin-bottom: 10px; }
+  .horay-oem .horay-oem-hero h1 { font: 700 28px/1.16 Arial, sans-serif; letter-spacing: -.75px; }
+  .horay-oem .horay-oem-hero p { font: 16px/1.55 Arial, sans-serif; }
+  .hh-brief-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .horay-oem-hero .hh-brief-actions a,
+  .horay-product-options .hh-brief-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #add3e5;
+    border-radius: 8px;
+    text-align: center;
+    color: #125a7d;
+    text-decoration: none;
+    text-transform: none;
+    font: 700 16px/1.35 Arial, sans-serif;
+  }
+  .hh-brief-actions a::after { content: "\2192"; font-size: 20px; line-height: 1; }
+  .horay-oem-hero .hh-brief-actions a.horay-quote,
+  .horay-product-options .hh-brief-actions a.hh-brief-quote {
+    background: #14668a;
+    border-color: #14668a;
+    color: #fff;
+  }
+  :is(.horay-oem-hero, .horay-product-options) .hh-brief-actions a:is(:hover, :focus-visible) {
+    background: #0f506f;
+    color: #fff;
+    border-color: #0f506f;
+  }
+}
+@media (max-width: 370px) {
+  .hh-project-enquiry .hh-enquiry .hh-send { gap: 9px; padding-inline: 8px; }
+  .horay-contact-options-grid article h3 { font-size: 19px; gap: 9px; }
+  .horay-contact-options .horay-contact-options-grid article > a {
+    font-size: 15px;
+    gap: 6px;
+    padding-inline: 6px;
+  }
+}

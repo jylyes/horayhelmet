@@ -1,17 +1,11 @@
-import { showQuote } from './inline-quote.js?v=2.0';
+import { showQuote } from './inline-quote.js?v=2.3';
 
 const mountPoint = document.getElementById('hh-designer');
 const teaser = mountPoint.closest('#helmet-studio');
 const models = new Map();
 const supported = ['HR-008', 'HR-012'];
-const localeKey = 'horay-studio-language';
 const header = document.querySelector('.elementor-location-header');
-let active, opener, originalScroll, sequence = 0, language='en';
-try { if (sessionStorage.getItem(localeKey)==='zh') language='zh'; } catch {}
-function setLanguage(lang) {
-  language=lang;
-  try { sessionStorage.setItem(localeKey,lang); } catch {}
-}
+let active, opener, originalScroll, sequence = 0;
 function sizeHeader() {
   const top = Math.ceil(header?.getBoundingClientRect().height || 0);
   mountPoint.style.setProperty('--hh-head',top+'px');
@@ -70,11 +64,11 @@ function quote(info,button) {
     const fallback=root.getElementById('copyFallback');
     fallback.hidden=false;
     fallback.value=info.summary;
-    root.getElementById('modalMsg').textContent=language==='zh'?'询价表单暂不可用，请复制定制信息。':'The enquiry form is unavailable. Copy your configuration below.';
+    root.getElementById('modalMsg').textContent='The enquiry form is unavailable. Copy your configuration below.';
   }
 }
 async function prepare(item,color) {
-  const src = extension=>new URL('./'+item.sku+extension+'?v=2.1',import.meta.url);
+  const src = extension=>new URL('./'+item.sku+extension+'?v=2.3',import.meta.url);
   const [file,module]=await Promise.all([fetch(src('.html')),import(src('.js'))]);
   if(!file.ok)throw new Error('Model controls unavailable');
   const fragment=document.createElement('template');
@@ -85,7 +79,7 @@ async function prepare(item,color) {
   if(active===item)mountPoint.querySelector('.hh-loading').hidden=true;
   root.append(markup.content.cloneNode(true));
   item.controller=await module.mount(root,{
-    color,language:()=>language,onLanguage:setLanguage,close,quote,
+    color,close,quote,
     switchModel:sku=>{ if(sku!==item.sku)display(sku); }
   });
   if(active!==item)item.controller.hide();
@@ -100,6 +94,7 @@ async function display(sku,color) {
   if(!item){
     const host=document.createElement('div');
     host.className='hh-inline-model notranslate';
+    host.lang='en';
     host.translate=false;
     host.dataset.sku=sku;
     mountPoint.append(host);
@@ -132,7 +127,7 @@ async function display(sku,color) {
     if(ticket!==sequence)return;
     active=undefined;
     loading.hidden=false;
-    loading.querySelector('span').textContent=language==='zh'?'暂时无法打开定制工具，请收起后重试。':'Unable to load the customizer. Close and try again.';
+    loading.querySelector('span').textContent='Unable to load the customizer. Close and try again.';
     console.warn(error);
   }
 }
@@ -140,7 +135,7 @@ mountPoint.querySelector('.hh-loading button').addEventListener('click',close);
 export function customize(button,sku,color) {
   if(mountPoint.hidden)originalScroll={top:scrollY,width:innerWidth,height:innerHeight};
   opener=button;
-  mountPoint.querySelector('.hh-loading span').textContent=language==='zh'?'正在加载定制工具…':'Loading helmet customizer…';
+  mountPoint.querySelector('.hh-loading span').textContent='Loading helmet customizer…';
   button.setAttribute('aria-expanded','true');
   teaser?.classList.add('hh-editing');
   mountPoint.hidden=false;
